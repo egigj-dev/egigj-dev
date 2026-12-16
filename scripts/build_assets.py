@@ -26,7 +26,7 @@ THEMES = {
     "light": dict(fg="#1f2328", muted="#59636e", border="#d1d9e0", green="#1a7f37"),
     "dark": dict(fg="#f0f6fc", muted="#9198a1", border="#3d444d", green="#3fb950"),
 }
-W, H = 630, 150
+W, H = 630, 96
 OUT = Path(__file__).resolve().parent.parent / "assets"
 
 
@@ -63,17 +63,11 @@ def header(t):
     # row 2: name + role
     p, x = text("Egi", 0, 72, "sans6", 38, t["fg"])
     b.append(p)
-    b.append(text("AI/ML engineer", x + 12, 72, "sans", 38, t["muted"])[0])
-    # row 3: description
-    b.append(text("Language, retrieval and risk models, and the cloud that runs them.",
-                  1, 106, "sans", 16, t["muted"])[0])
-    # row 4: tags + blinking cursor
-    p, x = text("nlp · rag · credit-risk ml · aws · tirana", 1, 138, "mono", 13, t["muted"])
+    p, x = text("AI/ML engineer", x + 12, 72, "sans", 38, t["muted"])
     b.append(p)
-    b.append(f'<rect class="cur" x="{x+5:.1f}" y="127" width="7" height="14" fill="{t["green"]}"/>')
-
+    b.append(f'<rect class="cur" x="{x+8:.1f}" y="44" width="12" height="30" fill="{t["green"]}"/>')
     # data -> model -> cloud pipeline, top right
-    s, g, cy = t["muted"], t["green"], 52
+    s, g, cy = t["muted"], t["green"], 42
     dx, mx, cx = 456, 532, 606
     b.append(f'<g fill="none" stroke="{s}" stroke-width="1.4">'
              f'<ellipse cx="{dx}" cy="{cy-13}" rx="14" ry="5"/>'
@@ -89,7 +83,7 @@ def header(t):
     for x1, x2 in [(dx + 20, mx - 20), (mx + 20, cx - 24)]:
         b.append(f'<line class="flow" x1="{x1}" y1="{cy}" x2="{x2}" y2="{cy}" stroke="{g}" stroke-width="1.4" stroke-dasharray="3 4"/>')
     for lx, lab in [(dx, "data"), (mx, "model"), (cx, "cloud")]:
-        b.append(text(lab, lx - width(lab, "mono", 11) / 2, cy + 34, "mono", 11, s)[0])
+        b.append(text(lab, lx - width(lab, "mono", 11) / 2, cy + 36, "mono", 11, s)[0])
 
     style = ("<style>.cur{animation:b 1.1s steps(1) infinite}@keyframes b{50%{opacity:0}}"
              ".flow{animation:f 1.4s linear infinite}@keyframes f{to{stroke-dashoffset:-14}}"
