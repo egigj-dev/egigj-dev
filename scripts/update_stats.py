@@ -58,7 +58,8 @@ def render(days, repos):
         months[date[:7]] = months.get(date[:7], 0) + n
     last = list(months.items())[-12:]
     top = max(n for _, n in last) or 1
-    spark = "".join(BARS[0] if n == 0 else BARS[1 + round((n / top) * (len(BARS) - 2))] for _, n in last)
+    # sqrt scaling keeps quiet months visible next to a single busy month
+    spark = "".join(BARS[0] if n == 0 else BARS[1 + round((n / top) ** 0.5 * (len(BARS) - 2))] for _, n in last)
     spark2 = "".join(c * 2 for c in spark)
     labels = "".join("JFMAMJJASOND"[int(m[5:7]) - 1] + " " for m, _ in last)
     total = sum(n for _, n in days[-365:])
