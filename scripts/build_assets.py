@@ -68,7 +68,7 @@ def header(t):
     b.append(f'<rect class="cur" x="{x+8:.1f}" y="44" width="12" height="30" fill="{t["green"]}"/>')
     # data -> model -> cloud pipeline, top right
     s, g, cy = t["muted"], t["green"], 42
-    dx, mx, cx = 456, 532, 606
+    dx, mx, cx = 448, 524, 598
     b.append(f'<g fill="none" stroke="{s}" stroke-width="1.4">'
              f'<ellipse cx="{dx}" cy="{cy-13}" rx="14" ry="5"/>'
              f'<path d="M{dx-14} {cy-13} V{cy+13} A14 5 0 0 0 {dx+14} {cy+13} V{cy-13}"/>'

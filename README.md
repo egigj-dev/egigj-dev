@@ -1,7 +1,7 @@
 <a href="https://egigj-dev.github.io">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/whoami-dark.svg">
-    <img src="assets/whoami-light.svg" width="100%" alt="egi@tirana:~$ whoami — Egi, AI/ML engineer. Data, model, cloud.">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/whoami-dark.svg?v=2">
+    <img src="assets/whoami-light.svg?v=2" width="100%" alt="egi@tirana:~$ whoami — Egi, AI/ML engineer. Data, model, cloud.">
   </picture>
 </a>
 
@@ -9,12 +9,10 @@
 egi = Engineer(
     role="AI/ML engineer",
     based_in="Tirana, Albania",
-    focus=["nlp", "retrieval / rag", "credit-risk ml"],
-    stack={
-        "data":  ["python", "postgresql", "pgvector", "power-bi"],
-        "ml":    ["catboost", "xgboost", "shap", "yolo", "rf-detr", "bge-m3"],
-        "cloud": ["aws", "docker"],
-    },
+    focus=["nlp", "rag", "credit-risk ml"],
+    data=["python", "postgresql", "pgvector", "power-bi"],
+    ml=["catboost", "xgboost", "shap", "yolo", "rf-detr"],
+    cloud=["aws", "docker"],
 )
 ```
 
