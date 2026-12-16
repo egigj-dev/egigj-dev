@@ -1,7 +1,7 @@
 <a href="https://egigj-dev.github.io">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/whoami-dark.svg?v=2">
-    <img src="assets/whoami-light.svg?v=2" width="100%" alt="egi@tirana:~$ whoami — Egi, AI/ML engineer. Data, model, cloud.">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/whoami-dark.svg?v=3">
+    <img src="assets/whoami-light.svg?v=3" width="100%" alt="egi@tirana:~$ whoami — Egi, AI/ML engineer. Data, model, cloud.">
   </picture>
 </a>
 
