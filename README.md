@@ -30,7 +30,7 @@ egi = Engineer(
 ```text
 $ ./stats egigj-dev
 contributions   527 in the last 12 months, on 62 days
-activity        ▃▃▃▃▂▂▂▂▃▃▂▂▂▂▂▂▁▁▃▃██▂▂
+activity        ▄▄▅▅▄▄▃▃▄▄▃▃▃▃▃▃▁▁▅▅██▃▃
                 J F M A M J J A S O N D
 busiest month   2026-11
 public repos    14
