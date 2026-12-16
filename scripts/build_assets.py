@@ -101,5 +101,5 @@ def header(t):
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     for name, t in THEMES.items():
-        (OUT / f"header-{name}.svg").write_text(header(t))
+        (OUT / f"whoami-{name}.svg").write_text(header(t))
     print(sorted(p.name for p in OUT.iterdir()))

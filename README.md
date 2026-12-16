@@ -1,7 +1,7 @@
 <a href="https://egigj-dev.github.io">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-    <img src="assets/header-light.svg" width="100%" alt="egi@tirana:~$ whoami — Egi, AI/ML engineer. Language, retrieval and risk models, and the cloud that runs them.">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/whoami-dark.svg">
+    <img src="assets/whoami-light.svg" width="100%" alt="egi@tirana:~$ whoami — Egi, AI/ML engineer. Language, retrieval and risk models, and the cloud that runs them.">
   </picture>
 </a>
 
