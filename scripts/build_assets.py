@@ -26,7 +26,7 @@ THEMES = {
     "light": dict(fg="#1f2328", muted="#59636e", border="#d1d9e0", green="#1a7f37"),
     "dark": dict(fg="#f0f6fc", muted="#9198a1", border="#3d444d", green="#3fb950"),
 }
-W, H = 900, 200
+W, H = 630, 150
 OUT = Path(__file__).resolve().parent.parent / "assets"
 
 
@@ -54,53 +54,45 @@ def text(s, x, y, font, size, fill, cls=""):
 
 def header(t):
     b = []
-    # terminal prompt
-    p, x = text("egi@tirana", 2, 34, "mono", 15, t["muted"])
+    # row 1: terminal prompt
+    p, x = text("egi@tirana:~", 1, 24, "mono", 14, t["muted"])
     b.append(p)
-    p, x = text(":~", x, 34, "mono", 15, t["muted"])
+    p, x = text("$ ", x, 24, "mono", 14, t["green"])
     b.append(p)
-    p, x = text("$ ", x, 34, "mono", 15, t["green"])
+    b.append(text("whoami", x, 24, "mono", 14, t["fg"])[0])
+    # row 2: name + role
+    p, x = text("Egi", 0, 72, "sans6", 38, t["fg"])
     b.append(p)
-    b.append(text("whoami", x, 34, "mono", 15, t["fg"])[0])
-    # name + role
-    p, x = text("Egi", 0, 96, "sans6", 50, t["fg"])
-    b.append(p)
-    b.append(text("AI/ML engineer", x + 18, 96, "sans", 50, t["muted"])[0])
+    b.append(text("AI/ML engineer", x + 12, 72, "sans", 38, t["muted"])[0])
+    # row 3: description
     b.append(text("Language, retrieval and risk models, and the cloud that runs them.",
-                  2, 134, "sans", 18, t["muted"])[0])
-    # tag line with blinking cursor
-    p, x = text("nlp · rag · credit-risk ml · aws · tirana, albania", 2, 172, "mono", 13, t["muted"])
+                  1, 106, "sans", 16, t["muted"])[0])
+    # row 4: tags + blinking cursor
+    p, x = text("nlp · rag · credit-risk ml · aws · tirana", 1, 138, "mono", 13, t["muted"])
     b.append(p)
-    b.append(f'<rect class="cur" x="{x+6:.1f}" y="160" width="8" height="15" fill="{t["green"]}"/>')
+    b.append(f'<rect class="cur" x="{x+5:.1f}" y="127" width="7" height="14" fill="{t["green"]}"/>')
 
-    # data -> model -> cloud pipeline (right side)
-    s, g = t["muted"], t["green"]
-    cy = 62
-    # data: cylinder
-    dx = 650
-    b.append(f'<g fill="none" stroke="{s}" stroke-width="1.5">'
-             f'<ellipse cx="{dx}" cy="{cy-18}" rx="20" ry="7"/>'
-             f'<path d="M{dx-20} {cy-18} V{cy+18} A20 7 0 0 0 {dx+20} {cy+18} V{cy-18}"/>'
-             f'<path d="M{dx-20} {cy} A20 7 0 0 0 {dx+20} {cy}" opacity=".6"/></g>')
-    # model: 3 small layers of nodes
-    mx = 745
+    # data -> model -> cloud pipeline, top right
+    s, g, cy = t["muted"], t["green"], 52
+    dx, mx, cx = 456, 532, 606
+    b.append(f'<g fill="none" stroke="{s}" stroke-width="1.4">'
+             f'<ellipse cx="{dx}" cy="{cy-13}" rx="14" ry="5"/>'
+             f'<path d="M{dx-14} {cy-13} V{cy+13} A14 5 0 0 0 {dx+14} {cy+13} V{cy-13}"/>'
+             f'<path d="M{dx-14} {cy} A14 5 0 0 0 {dx+14} {cy}" opacity=".6"/></g>')
     for i, n in enumerate([2, 3, 2]):
         for j in range(n):
-            yy = cy + (j - (n - 1) / 2) * 16
-            b.append(f'<circle cx="{mx-16+i*16}" cy="{yy}" r="3.5" fill="none" stroke="{s}" stroke-width="1.5"/>')
-    # cloud
-    cx = 846
-    b.append(f'<path fill="none" stroke="{g}" stroke-width="1.6" stroke-linejoin="round" '
-             f'd="M{cx-24} {cy+12} H{cx+24} A11 11 0 0 0 {cx+22} {cy-9} A14 14 0 0 0 {cx-4} {cy-14} '
-             f'A11 11 0 0 0 {cx-24} {cy-2} A7 7 0 0 0 {cx-24} {cy+12} Z"/>')
-    # flowing connectors
-    for x1, x2 in [(dx + 28, mx - 26), (mx + 26, cx - 32)]:
-        b.append(f'<line class="flow" x1="{x1}" y1="{cy}" x2="{x2}" y2="{cy}" stroke="{g}" stroke-width="1.5" stroke-dasharray="3 5"/>')
+            yy = cy + (j - (n - 1) / 2) * 12
+            b.append(f'<circle cx="{mx-12+i*12}" cy="{yy}" r="2.8" fill="none" stroke="{s}" stroke-width="1.4"/>')
+    b.append(f'<path fill="none" stroke="{g}" stroke-width="1.5" stroke-linejoin="round" '
+             f'd="M{cx-18} {cy+9} H{cx+18} A8 8 0 0 0 {cx+16} {cy-7} A10.5 10.5 0 0 0 {cx-3} {cy-10} '
+             f'A8 8 0 0 0 {cx-18} {cy-1} A5 5 0 0 0 {cx-18} {cy+9} Z"/>')
+    for x1, x2 in [(dx + 20, mx - 20), (mx + 20, cx - 24)]:
+        b.append(f'<line class="flow" x1="{x1}" y1="{cy}" x2="{x2}" y2="{cy}" stroke="{g}" stroke-width="1.4" stroke-dasharray="3 4"/>')
     for lx, lab in [(dx, "data"), (mx, "model"), (cx, "cloud")]:
-        b.append(text(lab, lx - width(lab, "mono", 12) / 2, cy + 44, "mono", 12, s)[0])
+        b.append(text(lab, lx - width(lab, "mono", 11) / 2, cy + 34, "mono", 11, s)[0])
 
     style = ("<style>.cur{animation:b 1.1s steps(1) infinite}@keyframes b{50%{opacity:0}}"
-             ".flow{animation:f 1.4s linear infinite}@keyframes f{to{stroke-dashoffset:-16}}"
+             ".flow{animation:f 1.4s linear infinite}@keyframes f{to{stroke-dashoffset:-14}}"
              "@media (prefers-reduced-motion:reduce){.cur,.flow{animation:none}}</style>")
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
             f'{style}{"".join(b)}</svg>')

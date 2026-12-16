@@ -7,13 +7,11 @@
 
 ### Projects
 
-| Project | What it does | Stack |
-|---|---|---|
-| [**BoABot**](https://github.com/egigj-dev/albanian-banking-assistant) | Albanian-language banking assistant that answers only from retrieved, sentence-checked evidence | `RAG` `pgvector` `bge-m3` |
-| [**Credit Risk Platform**](https://github.com/egigj-dev/credit-risk-platform) | Default and NPL early-warning scoring with SHAP explanations and drift monitoring | `CatBoost` `XGBoost` `PostgreSQL` |
-| [**jagent**](https://github.com/egigj-dev/jagent) | Collects job postings, ranks them against a profile, explains a shortlist | `pgvector` `LLM` `Python` |
-| [**TiranaTips**](https://github.com/egigj-dev/TiranaTips) | Multilingual city guide built on retrieval-augmented generation | `RAG` `Python` |
-| [**GreenTrack**](https://github.com/remida-egi-klea-s-greentrack/greentrack-gyals) | Electricity consumption forecasting on AWS (team project, ML & GenAI part) | `AWS` `Forecasting` |
+- **[BoABot](https://github.com/egigj-dev/albanian-banking-assistant)**: Albanian-language banking assistant that answers only from retrieved, sentence-checked evidence. `RAG` `pgvector` `bge-m3`
+- **[Credit Risk Platform](https://github.com/egigj-dev/credit-risk-platform)**: default and NPL early-warning scoring with SHAP explanations and drift monitoring. `CatBoost` `XGBoost` `PostgreSQL`
+- **[jagent](https://github.com/egigj-dev/jagent)**: collects job postings, ranks them against a profile and explains a shortlist. `pgvector` `LLM`
+- **[TiranaTips](https://github.com/egigj-dev/TiranaTips)**: multilingual city guide built on retrieval-augmented generation. `RAG`
+- **[GreenTrack](https://github.com/remida-egi-klea-s-greentrack/greentrack-gyals)**: electricity consumption forecasting on AWS (team project; I built the ML & GenAI part). `AWS`
 
 ### Stack
 
