@@ -19,6 +19,6 @@
 
 ### How I work
 
-**Start with the question:** framing, data quality and baselines come before model complexity.
-**Make it inspectable:** evaluate failure cases and document tradeoffs.
-**Think about production:** APIs, retrieval, deployment, monitoring and security matter as much as inference.
+- **Start with the question:** framing, data quality and baselines come before model complexity.
+- **Make it inspectable:** evaluate failure cases and document tradeoffs.
+- **Think about production:** APIs, retrieval, deployment, monitoring and security matter as much as inference.
