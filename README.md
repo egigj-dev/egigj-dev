@@ -15,7 +15,7 @@
 
 ### Stack
 
-```console
+```text
 $ ls ~/stack
 data    python  postgresql  pgvector  power-bi
 ml      catboost  xgboost  shap  yolo  rf-detr  bge-m3
