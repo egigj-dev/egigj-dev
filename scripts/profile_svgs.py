@@ -1,11 +1,10 @@
-"""Generate the SVG assets for design options A (terminal), B (dashboard), C (architecture).
+"""Build the profile SVGs: terminal (about), dashboard hero + project cards, architecture diagram.
 
 Every asset is written in a light and a dark variant (README swaps them with <picture>).
 
 Variables:
   OUT      - output folder (assets/)
-  MONTHLY  - (month label, contributions) for the activity charts; the live version is
-             filled by scripts/update_stats.py once an option is chosen
+  MONTHLY  - default (month letter, contributions) for the hero chart; update_stats.py passes live data
   INFO     - (key, value) rows for the neofetch-style terminal (option A)
   PROJECTS - (name, description, tags, accent) for project cards and diagram rows
 """
@@ -18,8 +17,7 @@ MONTHLY = [("J", 40), ("F", 62), ("M", 38), ("A", 18), ("M", 40), ("J", 16),
 INFO = [("role", "AI/ML Engineer"), ("location", "Tirana, Albania"),
         ("focus", "NLP · RAG · credit-risk ML"), ("data", "Python · PostgreSQL · pgvector"),
         ("ml", "CatBoost · XGBoost · SHAP · YOLO"), ("cloud", "AWS · Docker"),
-        ("speaks", "sq · en · it"), ("studied", "Computer Eng. @ ITU"),
-        ("activity", "527 contributions / yr")]
+        ("speaks", "sq · en · it"), ("studied", "Computer Eng. @ ITU")]
 PROJECTS = [
     ("BoABot", "Albanian-language banking assistant; answers only from retrieved, sentence-checked evidence.",
      ["RAG", "pgvector", "bge-m3"], "green", "Albanian regulations", "RAG · bge-m3"),
@@ -53,8 +51,8 @@ LETTERS = {
 }
 
 
-def option_a(t):
-    W, H, b = 780, 450, []
+def option_a(t, total=527):
+    W, H, b = 780, 410, []
     b.append(f'<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
              f'<stop offset="0" stop-color="{t["green"]}"/><stop offset=".55" stop-color="{t["blue"]}"/>'
              f'<stop offset="1" stop-color="{t["purple"]}"/></linearGradient>'
@@ -69,7 +67,7 @@ def option_a(t):
     b.append(p)
     b.append(f'<g clip-path="url(#type)">{text("neofetch", x, 68, "mono", 15, t["termfg"])[0]}</g>')
     # block letters EGI with gradient
-    cell, gap, x0, y0 = 13, 2, 34, 104
+    cell, gap, x0, y0 = 14, 2, 34, 150
     cx = x0
     for ch in "EGI":
         rows = LETTERS[ch]
@@ -79,27 +77,18 @@ def option_a(t):
                     b.append(f'<rect class="fade" style="animation-delay:{1.1+0.02*r}s" x="{cx+c*(cell+gap)}" y="{y0+r*(cell+gap)}" '
                              f'width="{cell}" height="{cell}" rx="2" fill="url(#g)"/>')
         cx += len(rows[0]) * (cell + gap) + 12
-    # activity bars under the letters
-    top = max(v for _, v in MONTHLY)
-    bx, by = x0, 290
-    for i, (m, v) in enumerate(MONTHLY):
-        h = 6 + 54 * (v / top) ** 0.5 if v else 3
-        b.append(f'<rect class="grow" style="animation-delay:{1.6+i*0.05}s" x="{bx+i*19}" y="{by+60-h:.1f}" width="13" height="{h:.1f}" rx="2" '
-                 f'fill="{t["green"] if v == top else t["green2"]}" opacity="{1 if v == top else .55}"/>')
-        b.append(text(m, bx + i * 19 + 6.5, by + 78, "mono", 11, t["muted"], "middle")[0])
-    b.append(text("activity · last 12 months", bx, by + 100, "mono", 12, t["muted"])[0])
     # info column
     ix, iy = 316, 104
     p, _ = runs([("egi", t["green"]), ("@", t["muted"]), ("tirana", t["green"])], ix, iy, "mono", 15)
     b.append(f'<g class="fade" style="animation-delay:1.1s">{p}'
              f'<path d="M{ix} {iy+10} H{ix+width("egi@tirana", "mono", 15)}" stroke="{t["muted"]}" stroke-dasharray="2 3"/></g>')
-    for i, (k, v) in enumerate(INFO):
+    for i, (k, v) in enumerate(INFO + [("activity", f"{total} contributions / yr")]):
         y = iy + 34 + i * 25
         kp = text(k, ix, y, "mono", 15, t["blue"])[0]
         vp = text(v, ix + 104, y, "mono", 15, t["termfg"])[0]
         b.append(f'<g class="fade" style="animation-delay:{1.2+i*0.07}s">{kp}{vp}</g>')
     for i, c in enumerate(["fg", "muted", "green", "green2", "blue", "purple", "orange", "border"]):
-        b.append(f'<rect class="fade" style="animation-delay:2s" x="{ix+i*26}" y="{iy+270}" width="22" height="14" rx="2" fill="{t[c]}"/>')
+        b.append(f'<rect class="fade" style="animation-delay:2s" x="{ix+i*26}" y="{iy+262}" width="22" height="14" rx="2" fill="{t[c]}"/>')
     # final prompt with cursor
     p, x = runs([("egi@tirana", t["green"]), (":", t["muted"]), ("~", t["blue"]), ("$ ", t["muted"])], 24, H - 22, "mono", 15)
     b.append(f'<g class="fade" style="animation-delay:2.2s">{p}<rect class="cur" x="{x+2:.1f}" y="{H-36}" width="9" height="17" fill="{t["green"]}"/></g>')
@@ -111,22 +100,22 @@ def option_a(t):
 
 
 # ---------------- Option B: data dashboard ----------------
-def option_b_hero(t):
+def option_b_hero(t, monthly=MONTHLY, total=527):
     W, H, b = 780, 250, []
     b.append(f'<defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{t["green2"]}" stop-opacity=".35"/>'
              f'<stop offset="1" stop-color="{t["green2"]}" stop-opacity="0"/></linearGradient>'
              f'<clipPath id="c"><rect x="1" y="1" width="{W-2}" height="{H-2}" rx="6"/></clipPath></defs>')
     b.append(f'<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="6" fill="{t["canvas"]}" stroke="{t["border"]}"/>')
     # area chart of monthly activity (sqrt scale), across the lower half
-    top = max(v for _, v in MONTHLY)
-    pts = [(i * (W / (len(MONTHLY) - 1)), H - 34 - 110 * (v / top) ** 0.5) for i, (_, v) in enumerate(MONTHLY)]
+    top = max(v for _, v in monthly) or 1
+    pts = [(i * (W / (len(monthly) - 1)), H - 34 - 110 * (v / top) ** 0.5) for i, (_, v) in enumerate(monthly)]
     d = f"M{pts[0][0]:.1f} {pts[0][1]:.1f}"
     for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
         mx = (x1 + x2) / 2
         d += f" C{mx:.1f} {y1:.1f} {mx:.1f} {y2:.1f} {x2:.1f} {y2:.1f}"
     b.append(f'<g clip-path="url(#c)"><path d="{d} L{W} {H} L0 {H} Z" fill="url(#a)"/>'
              f'<path class="draw" d="{d}" fill="none" stroke="{t["green2"]}" stroke-width="2.2"/></g>')
-    for i, (m, _) in enumerate(MONTHLY[1:-1], 1):
+    for i, (m, _) in enumerate(monthly[1:-1], 1):
         b.append(text(m, pts[i][0], H - 12, "mono", 11, t["muted"], "middle")[0])
     # identity
     b.append(text("Egi", 32, 74, "sans6", 46, t["fg"])[0])
@@ -138,7 +127,7 @@ def option_b_hero(t):
         b.append(text(chip, x + 11, 140, "mono", 13, t[col])[0])
         x += w + 8
     # headline stat
-    b.append(text("527", W - 32, 78, "sans6", 46, t["fg"], "end")[0])
+    b.append(text(str(total), W - 32, 78, "sans6", 46, t["fg"], "end")[0])
     b.append(text("contributions · last 12 months", W - 32, 102, "mono", 12, t["muted"], "end")[0])
     style = (".draw{stroke-dasharray:1400;stroke-dashoffset:1400;animation:dr 1.8s ease-out .2s forwards}"
              "@keyframes dr{to{stroke-dashoffset:0}}" + REDUCED)
@@ -210,13 +199,24 @@ def option_c(t):
     return svg(W + 2, H + 2, f'<g transform="translate(1 1)">{"".join(b)}</g>', style)
 
 
-if __name__ == "__main__":
-    OUT.mkdir(exist_ok=True)
+def build_live(monthly=MONTHLY, total=527):
+    """Assets that depend on live activity data."""
     for th, t in THEMES.items():
-        (OUT / f"a-terminal-{th}.svg").write_text(option_a(t))
-        (OUT / f"b-hero-{th}.svg").write_text(option_b_hero(t))
+        (OUT / f"about-{th}.svg").write_text(option_a(t, total))
+        (OUT / f"hero-{th}.svg").write_text(option_b_hero(t, monthly, total))
+
+
+def build_static():
+    """Assets that only change when the content here changes."""
+    for th, t in THEMES.items():
         for name, desc, tags, accent, *_ in PROJECTS:
             slug = name.lower().replace(" ", "-")
-            (OUT / f"b-card-{slug}-{th}.svg").write_text(option_b_card(t, name, desc, tags, accent))
-        (OUT / f"c-arch-{th}.svg").write_text(option_c(t))
-    print(sorted(p.name for p in OUT.glob("[abc]-*")))
+            (OUT / f"card-{slug}-{th}.svg").write_text(option_b_card(t, name, desc, tags, accent))
+        (OUT / f"architecture-{th}.svg").write_text(option_c(t))
+
+
+if __name__ == "__main__":
+    OUT.mkdir(exist_ok=True)
+    build_static()
+    build_live()
+    print(sorted(p.name for p in OUT.iterdir()))

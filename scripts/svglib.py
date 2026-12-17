@@ -9,12 +9,12 @@ from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 
-F = Path("/home/claude/fonts")
+F = Path(__file__).resolve().parent / "fonts"
 FONTS = {
-    "sans": TTFont(F / "fontsource-mona-sans-5.3.1/files/mona-sans-latin-400-normal.woff2"),
-    "sans5": TTFont(F / "fontsource-mona-sans-5.3.1/files/mona-sans-latin-500-normal.woff2"),
-    "sans6": TTFont(F / "fontsource-mona-sans-5.3.1/files/mona-sans-latin-600-normal.woff2"),
-    "mono": TTFont(F / "fontsource-monaspace-neon-5.3.1/files/monaspace-neon-latin-400-normal.woff2"),
+    "sans": TTFont(F / "mona-sans-latin-400-normal.woff2"),
+    "sans5": TTFont(F / "mona-sans-latin-500-normal.woff2"),
+    "sans6": TTFont(F / "mona-sans-latin-600-normal.woff2"),
+    "mono": TTFont(F / "monaspace-neon-latin-400-normal.woff2"),
 }
 THEMES = {
     "light": dict(fg="#1f2328", muted="#59636e", border="#d1d9e0", canvas="#ffffff", subtle="#f6f8fa",

@@ -1,40 +1,18 @@
-<a href="https://egigj-dev.github.io">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/whoami-dark.svg?v=3">
-    <img src="assets/whoami-light.svg?v=3" width="100%" alt="egi@tirana:~$ whoami — Egi, AI/ML engineer. Data, model, cloud.">
-  </picture>
-</a>
+<a href="https://egigj-dev.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" width="100%" alt="Egi, AI/ML Engineer in Tirana, Albania. NLP, RAG, credit-risk ML, AWS. Chart of GitHub contributions over the last 12 months."></picture></a>
 
-```python
-egi = Engineer(
-    role="AI/ML engineer",
-    based_in="Tirana, Albania",
-    focus=["nlp", "rag", "credit-risk ml"],
-    data=["python", "postgresql", "pgvector", "power-bi"],
-    ml=["catboost", "xgboost", "shap", "yolo", "rf-detr"],
-    cloud=["aws", "docker"],
-)
-```
+<p align="center"><img src="https://skillicons.dev/icons?i=python,postgres,aws,docker,git,linux&perline=8" alt="Python, PostgreSQL, AWS, Docker, Git, Linux"></p>
 
-#### Projects
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/about-dark.svg"><img src="assets/about-light.svg" width="100%" alt="Terminal running neofetch: AI/ML Engineer in Tirana. Focus NLP, RAG, credit-risk ML. Data: Python, PostgreSQL, pgvector. ML: CatBoost, XGBoost, SHAP, YOLO. Cloud: AWS, Docker. Speaks Albanian, English, Italian. Studied Computer Engineering at ITU."></picture>
 
-- **[BoABot](https://github.com/egigj-dev/albanian-banking-assistant)**: Albanian-language banking assistant that answers only from retrieved, sentence-checked evidence.
-- **[Credit Risk Platform](https://github.com/egigj-dev/credit-risk-platform)**: default and NPL early-warning scoring with SHAP explanations and drift monitoring.
-- **[jagent](https://github.com/egigj-dev/jagent)**: collects job postings, ranks them against a profile and explains a shortlist.
-- **[TiranaTips](https://github.com/egigj-dev/TiranaTips)**: multilingual city guide built on retrieval-augmented generation.
-- **[GreenTrack](https://github.com/remida-egi-klea-s-greentrack/greentrack-gyals)**: electricity consumption forecasting on AWS (team project; I built the ML & GenAI part).
+#### How my work fits together
 
-#### Activity
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/architecture-dark.svg"><img src="assets/architecture-light.svg" width="100%" alt="Data (Albanian regulations, loan data, job postings, smart-meter readings) flows through models (RAG, CatBoost and SHAP, embeddings, forecasting) into products (BoABot, Credit Risk Platform, jagent, GreenTrack), on AWS, Docker, PostgreSQL and pgvector."></picture>
 
-<!-- stats:start -->
-```text
-$ ./stats egigj-dev
-contributions   527 in the last 12 months, on 62 days
-activity        ▄▄▅▅▄▄▃▃▄▄▃▃▃▃▃▃▁▁▅▅██▃▃
-                J F M A M J J A S O N D
-busiest month   2026-11
-public repos    14
-```
-<!-- stats:end -->
+#### Pinned work
 
-<sub>Refreshed daily by a GitHub Action · [website](https://egigj-dev.github.io) · [blog](https://github.com/egigj-dev/my-blog)</sub>
+<a href="https://github.com/egigj-dev/albanian-banking-assistant"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-boabot-dark.svg"><img src="assets/card-boabot-light.svg" width="49%" alt="BoABot: Albanian-language banking assistant grounded in retrieved evidence"></picture></a>
+<a href="https://github.com/egigj-dev/credit-risk-platform"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-credit-risk-platform-dark.svg"><img src="assets/card-credit-risk-platform-light.svg" width="49%" alt="Credit Risk Platform: default and NPL scoring with SHAP"></picture></a>
+<a href="https://github.com/egigj-dev/jagent"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-jagent-dark.svg"><img src="assets/card-jagent-light.svg" width="49%" alt="jagent: ranks job postings against a profile"></picture></a>
+<a href="https://github.com/remida-egi-klea-s-greentrack/greentrack-gyals"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-greentrack-dark.svg"><img src="assets/card-greentrack-light.svg" width="49%" alt="GreenTrack: electricity forecasting on AWS (team project)"></picture></a>
+
+<p align="center"><a href="https://egigj-dev.github.io">website</a> · <a href="https://github.com/egigj-dev/my-blog">blog</a> · <a href="https://github.com/egigj-dev/TiranaTips">TiranaTips</a> · <a href="https://github.com/egigj-dev?tab=repositories">all repositories</a></p>
