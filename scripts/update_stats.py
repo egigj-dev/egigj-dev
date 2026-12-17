@@ -1,7 +1,7 @@
 """Redraw the live profile SVGs from real GitHub activity (run daily by GitHub Actions).
 
 Fetches the contribution calendar for GH_USER via the GraphQL API, sums it per month,
-and rebuilds the hero chart and the terminal's activity line (profile_svgs.build_live).
+and rebuilds the hero chart (profile_svgs.build_live).
 
 Variables:
   USER   - GitHub login whose activity is drawn (env GH_USER)

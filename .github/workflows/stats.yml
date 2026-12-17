@@ -1,4 +1,4 @@
-# Redraws the live profile SVGs (hero chart, terminal activity line) from real GitHub activity.
+# Redraws the live hero chart from real GitHub activity.
 name: stats
 on:
   schedule:
