@@ -21,6 +21,6 @@
 | [**GreenTrack**](https://github.com/remida-egi-klea-s-greentrack/greentrack-gyals) | Electricity forecasting on AWS (team) |
 
 ### 📈 Activity
-<p align="center"><img src="https://streak-stats.demolab.com?user=egigj-dev&theme=transparent&hide_border=true&ring=2DA44E&fire=2DA44E&currStreakLabel=2DA44E" alt="GitHub streak stats"></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=egigj-dev&hide_border=true&ring=2DA44E&fire=2DA44E&currStreakLabel=2DA44E&theme=dark&background=0D111700"><img src="https://streak-stats.demolab.com?user=egigj-dev&hide_border=true&ring=2DA44E&fire=2DA44E&currStreakLabel=2DA44E&theme=default&background=FFFFFF00" alt="GitHub streak stats"></picture></p>
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:1a7f37,50:0969da,100:8250df&height=110&section=footer" width="100%" alt="">
