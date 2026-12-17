@@ -6,7 +6,7 @@
 
 #### How my work fits together
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/architecture-dark.svg"><img src="assets/architecture-light.svg" width="100%" alt="Data (Albanian regulations, loan data, job postings, smart-meter readings) flows through models (RAG, CatBoost and SHAP, embeddings, forecasting) into products (BoABot, Credit Risk Platform, jagent, GreenTrack), on AWS, Docker, PostgreSQL and pgvector."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/architecture-dark.svg?v=2"><img src="assets/architecture-light.svg?v=2" width="100%" alt="Data (Albanian regulations, loan data, job postings, smart-meter readings) flows through models (RAG, CatBoost and SHAP, embeddings, forecasting) into products (BoABot, Credit Risk Platform, jagent, GreenTrack), on AWS, Docker, PostgreSQL and pgvector."></picture>
 
 #### Pinned work
 
