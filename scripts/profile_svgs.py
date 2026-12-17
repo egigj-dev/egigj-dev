@@ -167,15 +167,13 @@ def node(t, x, y, w, h, label, col, sub=None, strong=False):
 
 
 def option_c(t):
-    W, H, b = 780, 470, []
-    b.append(text("Egi", 0, 40, "sans6", 34, t["fg"])[0])
-    b.append(text("AI/ML engineer · Tirana, Albania", width("Egi", "sans6", 34) + 14, 40, "sans", 18, t["muted"])[0])
-    b.append(text("$ cat architecture.svg  # how my work fits together", 0, 66, "mono", 12.5, t["muted"])[0])
+    W, H, b = 780, 400, []
+    s = -70  # vertical shift: diagram has no title of its own
     cols = [(0, "DATA"), (290, "MODELS"), (580, "PRODUCTS")]
     for x, lab in cols:
-        b.append(text(lab, x + 100, 104, "mono", 12, t["muted"], "middle")[0])
+        b.append(text(lab, x + 100, 104 + s, "mono", 12, t["muted"], "middle")[0])
     for i, (name, _, _, col, src, model) in enumerate(PROJECTS):
-        y = 118 + i * 66
+        y = 118 + s + i * 66
         b.append(node(t, 0, y, 200, 48, src, "border"))
         b.append(node(t, 290, y, 200, 48, model.split(" · ")[0], col, model.split(" · ")[1] if " · " in model else None))
         b.append(node(t, 580, y, 200, 48, name, col, strong=True))
@@ -183,7 +181,7 @@ def option_c(t):
             b.append(f'<path class="flow" d="M{x1} {y+24} H{x2-6}" stroke="{t[col]}" stroke-width="1.6" stroke-dasharray="4 5"/>')
             b.append(f'<path d="M{x2-7} {y+19} L{x2} {y+24} L{x2-7} {y+29}" fill="none" stroke="{t[col]}" stroke-width="1.6"/>')
     # infrastructure bar
-    y = 118 + 4 * 66 + 10
+    y = 118 + s + 4 * 66 + 10
     b.append(f'<rect x="0" y="{y}" width="{W}" height="56" rx="8" fill="none" stroke="{t["border"]}" stroke-dasharray="5 4"/>')
     cx, cy = 34, y + 28
     b.append(f'<path fill="none" stroke="{t["orange"]}" stroke-width="1.6" stroke-linejoin="round" '
