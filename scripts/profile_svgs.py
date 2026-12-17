@@ -4,13 +4,11 @@ Each asset is written in a light and a dark variant; the README swaps them with 
 
 Variables:
   OUT       - output folder (assets/)
-  PHOTO     - avatar image (assets/photo); initials are drawn when it is missing
-  NAME, ROLE, TAGLINE, CHIPS - hero text
+  LABEL, MOTTO, CHIPS - hero text (motto as on egigj-dev.github.io)
   FACTS     - (icon, line 1, line 2) for the facts strip
   PROJECTS  - (slug, name, problem, one-line problem description, card tags, accent, art)
   LINKS     - (slug, label, icon) for the link buttons
 """
-import base64
 import datetime as dt
 import math
 import zlib
@@ -20,12 +18,10 @@ from pathlib import Path
 from svglib import THEMES, svg, text, width
 
 OUT = Path(__file__).resolve().parent.parent / "assets"
-PHOTO = OUT / "photo"  # GitHub avatar, downloaded by update_stats.py (PNG or JPEG bytes)
-NAME, ROLE = "Egi Gjineci", "AI / ML Engineer · Tirana, Albania"
-TAGLINE = ("I build systems that", "make ", "data useful.")
+LABEL = "e. / fieldnotes"
+MOTTO = ("Curious by ", "design.", "Technical by nature.")
 CHIPS = ["Agentic AI", "ML", "RAG", "Cloud"]
 FACTS = [("cap", "Computer Engineering", "ITU · Istanbul"),
-         ("pin", "Tirana", "Albania"),
          ("spark", "Agentic AI · ML", "NLP · RAG · risk"),
          ("globe", "sq · en · it · tr", "languages")]
 PROJECTS = [
@@ -86,35 +82,24 @@ def particle_wave(t, x0, x1, y0, y1, seed=7):
 
 
 def hero(t):
-    W, H, b = 780, 300, []
+    """Motto from egigj-dev.github.io; name, photo, role and location already sit in GitHub's sidebar."""
+    W, H, b = 780, 236, []
     b.append(f'<defs><linearGradient id="hl" x1="0" x2="1"><stop offset="0" stop-color="{t["teal"]}"/>'
              f'<stop offset="1" stop-color="{t["purple"]}"/></linearGradient>'
-             f'<clipPath id="card"><rect x="1" y="1" width="{W-2}" height="{H-2}" rx="12"/></clipPath>'
-             f'<clipPath id="ph"><rect x="38" y="38" width="224" height="224" rx="12"/></clipPath></defs>')
+             f'<clipPath id="card"><rect x="1" y="1" width="{W-2}" height="{H-2}" rx="12"/></clipPath></defs>')
     b.append(f'<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="12" fill="{t["card"]}" stroke="{t["border"]}"/>')
-    b.append(f'<g clip-path="url(#card)">{particle_wave(t, 360, 800, 10, 300)}</g>')
-    # photo or initials
-    if PHOTO.exists():
-        raw = PHOTO.read_bytes()
-        mime = "image/png" if raw[:8] == b"\x89PNG\r\n\x1a\n" else "image/jpeg"
-        b.append(f'<image clip-path="url(#ph)" x="38" y="38" width="224" height="224" preserveAspectRatio="xMidYMid slice" '
-                 f'href="data:{mime};base64,{base64.b64encode(raw).decode()}"/>')
-        b.append(f'<rect x="38.5" y="38.5" width="223" height="223" rx="12" fill="none" stroke="{t["border"]}"/>')
-    else:
-        b.append(f'<rect x="38" y="38" width="224" height="224" rx="12" fill="{t["subtle"]}" stroke="{t["border"]}"/>')
-        b.append(text("EG", 150, 172, "sans6", 64, t["muted"], "middle")[0])
-    x = 296
-    b.append(text(NAME, x, 76, "sans6", 36, t["fg"])[0])
-    b.append(text(ROLE, x + 1, 106, "sans", 17.5, t["muted"])[0])
-    b.append(text(TAGLINE[0], x, 160, "sans", 30, t["fg"])[0])
-    p, x2 = text(TAGLINE[1], x, 198, "sans", 30, t["fg"])
+    b.append(f'<g clip-path="url(#card)">{particle_wave(t, 420, 800, -10, 250)}</g>')
+    x = 40
+    b.append(text(LABEL, x + 1, 50, "mono", 13, t["muted"])[0])
+    p, x2 = text(MOTTO[0], x, 108, "sans", 46, t["fg"])
     b.append(p)
-    b.append(text(TAGLINE[2], x2, 198, "sans5", 30, "url(#hl)")[0])
+    b.append(text(MOTTO[1], x2, 108, "serif_i", 54, "url(#hl)")[0])
+    b.append(text(MOTTO[2], x, 162, "sans", 46, t["fg"])[0])
     cx = x + 1
     for chip in CHIPS:
         w = width(chip, "sans5", 14) + 26
-        b.append(f'<rect x="{cx:.1f}" y="232" width="{w:.1f}" height="30" rx="15" fill="{t["card"]}" stroke="{t["border"]}"/>')
-        b.append(text(chip, cx + 13, 252, "sans5", 14, t["fg"])[0])
+        b.append(f'<rect x="{cx:.1f}" y="184" width="{w:.1f}" height="30" rx="15" fill="{t["card"]}" stroke="{t["border"]}"/>')
+        b.append(text(chip, cx + 13, 204, "sans5", 14, t["fg"])[0])
         cx += w + 8
     return svg(W, H, "".join(b))
 
@@ -248,10 +233,9 @@ def sample_weeks():
 
 
 def build_live(weeks):
-    """Assets redrawn daily: heatmap (activity) and hero (avatar may have changed)."""
+    """Assets redrawn daily: the contribution heatmap."""
     for th, t in THEMES.items():
         (OUT / f"heatmap-{th}.svg").write_text(heatmap(t, weeks))
-        (OUT / f"hero-{th}.svg").write_text(hero(t))
 
 
 def build_static():

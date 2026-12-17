@@ -1,18 +1,15 @@
-"""Redraw the live assets: contribution heatmap and hero avatar (run daily by GitHub Actions).
+"""Redraw the live contribution heatmap from real GitHub activity (run daily by GitHub Actions).
 
 Variables:
   USER   - GitHub login whose activity is drawn (env GH_USER)
   TOKEN  - token for the GraphQL API (env GH_TOKEN; GITHUB_TOKEN in Actions)
   QUERY  - GraphQL query for the contribution calendar
 """
-import io
 import json
 import os
 import urllib.request
 
-from PIL import Image
-
-from profile_svgs import PHOTO, build_live
+from profile_svgs import build_live
 
 USER = os.environ.get("GH_USER", "egigj-dev")
 TOKEN = os.environ.get("GH_TOKEN", "")
@@ -39,16 +36,7 @@ def fetch_weeks():
     return [[(d["date"], d["contributionCount"]) for d in w["contributionDays"]] for w in weeks]
 
 
-def fetch_avatar(size=336):
-    """Save the GitHub avatar as a small JPEG, so the hero SVG that embeds it stays light."""
-    with urllib.request.urlopen(f"https://github.com/{USER}.png?size={size}") as r:
-        im = Image.open(io.BytesIO(r.read())).convert("RGB")
-    im.thumbnail((size, size))
-    im.save(PHOTO, format="JPEG", quality=85, optimize=True)
-
-
 if __name__ == "__main__":
-    fetch_avatar()
     weeks = fetch_weeks()
     build_live(weeks)
     print("weeks", len(weeks), "total", sum(c for w in weeks for _, c in w))
