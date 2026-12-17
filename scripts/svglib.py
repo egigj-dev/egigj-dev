@@ -19,10 +19,12 @@ FONTS = {
 THEMES = {
     "light": dict(fg="#1f2328", muted="#59636e", border="#d1d9e0", canvas="#ffffff", subtle="#f6f8fa",
                   green="#1a7f37", green2="#2da44e", blue="#0969da", purple="#8250df", orange="#bc4c00",
-                  term="#f6f8fa", termfg="#1f2328"),
+                  term="#f6f8fa", termfg="#1f2328", teal="#0b8a83", card="#ffffff", dots=0.8,
+                  heat=["#eff2f5", "#aceebb", "#4ac26b", "#2da44e", "#116329"]),
     "dark": dict(fg="#f0f6fc", muted="#9198a1", border="#3d444d", canvas="#0d1117", subtle="#151b23",
                  green="#3fb950", green2="#2ea043", blue="#4493f8", purple="#ab7df8", orange="#f0883e",
-                 term="#010409", termfg="#e6edf3"),
+                 term="#010409", termfg="#e6edf3", teal="#3dd6c6", card="#0d1117", dots=1.0,
+                 heat=["#151b23", "#033a16", "#196c2e", "#2ea043", "#56d364"]),
 }
 
 

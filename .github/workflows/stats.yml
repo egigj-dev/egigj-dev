@@ -1,4 +1,4 @@
-# Redraws the live hero chart from real GitHub activity.
+# Redraws the live contribution heatmap from real GitHub activity.
 name: stats
 on:
   schedule:
@@ -17,7 +17,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install fonttools brotli
-      - run: python scripts/update_stats.py
+      - run: python scripts/test_heatmap.py && python scripts/update_stats.py
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_USER: egigj-dev

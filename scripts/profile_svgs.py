@@ -1,209 +1,267 @@
-"""Build the profile SVGs: terminal (about), dashboard hero + project cards, architecture diagram.
+"""Build the profile SVGs: hero, facts strip, problems -> systems, work cards, links, heatmap.
 
-Every asset is written in a light and a dark variant (README swaps them with <picture>).
+Each asset is written in a light and a dark variant; the README swaps them with <picture>.
 
 Variables:
-  OUT      - output folder (assets/)
-  MONTHLY  - default (month letter, contributions) for the hero chart; update_stats.py passes live data
-  INFO     - (key, value) rows for the terminal: only facts not shown in the header or icon row
-  PROJECTS - (name, description, tags, accent) for project cards and diagram rows
+  OUT       - output folder (assets/)
+  PHOTO     - optional portrait (assets/photo.jpg); initials are drawn when it is missing
+  NAME, ROLE, TAGLINE, CHIPS - hero text
+  FACTS     - (icon, line 1, line 2) for the facts strip
+  PROJECTS  - (slug, name, problem, one-line problem description, card tags, accent, art)
+  LINKS     - (slug, label, icon) for the link buttons
 """
+import base64
+import datetime as dt
+import math
+import zlib
+import random
 from pathlib import Path
-from svglib import THEMES, svg, text, runs, width
+
+from svglib import THEMES, svg, text, width
 
 OUT = Path(__file__).resolve().parent.parent / "assets"
-MONTHLY = [("J", 40), ("F", 62), ("M", 38), ("A", 18), ("M", 40), ("J", 16),
-           ("J", 17), ("A", 15), ("S", 0), ("O", 64), ("N", 200), ("D", 17)]
-INFO = [("ml", "deep learning · LLMs · computer vision"),
-        ("domains", "banking · energy · hiring"),
-        ("speaks", "sq · en · it · tr"),
-        ("studied", "Computer Eng. @ ITU")]
+PHOTO = OUT / "photo.jpg"
+NAME, ROLE = "Egi Gjineci", "AI / ML Engineer · Tirana, Albania"
+TAGLINE = ("I build systems that", "make ", "data useful.")
+CHIPS = ["Agentic AI", "ML", "RAG", "Cloud"]
+FACTS = [("cap", "Computer Engineering", "ITU · Istanbul"),
+         ("pin", "Tirana", "Albania"),
+         ("spark", "Agentic AI · ML", "NLP · RAG · risk"),
+         ("globe", "sq · en · it · tr", "languages")]
 PROJECTS = [
-    ("BoABot", "Albanian voice & text banking assistant that routes each turn: answer, clarify or hand off.",
-     ["Python"], "green", "Albanian regulations", "agentic RAG · tool calls · handoff"),
-    ("Credit Risk Platform", "Default and NPL early-warning scoring with SHAP explanations and drift monitoring.",
-     ["Python"], "blue", "loan & customer data", "gradient boosting · SHAP"),
-    ("jagent", "Collects job postings, ranks them against a profile and explains a shortlist.",
-     ["Python"], "purple", "job postings", "embeddings · ranking"),
-    ("GreenTrack", "Electricity consumption forecasting on AWS; team project, I built the ML & GenAI part.",
-     ["Python"], "orange", "smart-meter readings", "forecasting · GenAI"),
+    ("boabot", "BoABot", "Language & Knowledge", "Answering banking regulations in Albanian, with routing and handoff.",
+     "RAG · Agentic", "green", "lines"),
+    ("credit-risk", "Credit Risk", "Risk & Prediction", "Explainable credit-risk and early-warning scoring.",
+     "ML · Explainability", "orange", "contours"),
+    ("jagent", "jagent", "Information & Matching", "Turning job listings into a ranked, explained shortlist.",
+     "Ranking · LLM", "blue", "network"),
+    ("greentrack", "GreenTrack", "Energy & Forecasting", "Forecasting electricity consumption on AWS.",
+     "AWS · Forecasting", "teal", "waves"),
 ]
-REDUCED = "@media (prefers-reduced-motion:reduce){*{animation:none!important;opacity:1!important}}"
+CARD_TITLES = {"credit-risk": "Credit Risk Platform"}
+LINKS = [("website", "Website", "globe"), ("linkedin", "LinkedIn", "in"),
+         ("github", "GitHub", "code"), ("blog", "Blog", "book")]
+REDUCED = "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
 
 
-def wrap(s, font, size, maxw):
-    lines, cur = [], ""
-    for w in s.split():
-        t = (cur + " " + w).strip()
-        if width(t, font, size) <= maxw or not cur:
-            cur = t
-        else:
-            lines.append(cur)
-            cur = w
-    return lines + [cur]
+def accent(t, name):
+    return {"teal": t["teal"], "green": t["green"], "orange": t["orange"], "blue": t["blue"], "purple": t["purple"]}[name]
 
 
-# ---------------- Option A: neofetch terminal ----------------
-LETTERS = {
-    "E": ["11111", "10000", "10000", "11110", "10000", "10000", "11111"],
-    "G": ["01111", "10000", "10000", "10011", "10001", "10001", "01111"],
-    "I": ["111", "010", "010", "010", "010", "010", "111"],
-}
+# ---------------- icons (24px line icons) ----------------
+def icon(kind, x, y, col, s=1.0):
+    g = f'<g transform="translate({x} {y}) scale({s})" fill="none" stroke="{col}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'
+    p = {
+        "cap": '<path d="M2 9 12 4l10 5-10 5Z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/>',
+        "pin": '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>',
+        "spark": '<path d="M13 2 4 14h7l-1 8 9-12h-7Z"/>',
+        "globe": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/>',
+        "in": '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2.5 2.5 0 0 1 5 0v4M12 10v7"/>',
+        "code": '<path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
+        "book": '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/><path d="M4 19V5M8 7h7"/>',
+        "arrow": '<path d="M7 17 17 7M8 7h9v9"/>',
+    }[kind]
+    return g + p + "</g>"
 
 
-def option_a(t):
-    W, H, b = 780, 300, []
-    b.append(f'<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
-             f'<stop offset="0" stop-color="{t["green"]}"/><stop offset=".55" stop-color="{t["blue"]}"/>'
-             f'<stop offset="1" stop-color="{t["purple"]}"/></linearGradient>'
-             f'<clipPath id="type"><rect x="0" y="0" width="0" height="{H}" class="typing"/></clipPath></defs>')
-    b.append(f'<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="6" fill="{t["term"]}" stroke="{t["border"]}"/>')
-    # tmux-style status bar
-    b.append(f'<path d="M.5 {H-30} H{W-.5} V{H-6.5} A6 6 0 0 1 {W-6.5} {H-.5} H6.5 A6 6 0 0 1 .5 {H-6.5} Z" fill="{t["subtle"]}" stroke="{t["border"]}"/>')
-    p, x = runs([("[egi] ", t["green"]), ("0:neofetch* ", t["termfg"]), ("1:notebooks  2:aws", t["muted"])], 14, H - 11, "mono", 12.5)
-    b.append(p)
-    b.append(text("ai/ml · tirana", W - 14, H - 11, "mono", 12.5, t["muted"], "end")[0])
-    # typed command
-    p, x = runs([("egi@tirana", t["green"]), (":", t["muted"]), ("~", t["blue"]), ("$ ", t["muted"])], 24, 36, "mono", 15)
-    b.append(p)
-    b.append(f'<g clip-path="url(#type)">{text("neofetch", x, 36, "mono", 15, t["termfg"])[0]}</g>')
-    # block letters EGI with gradient
-    cell, gap, x0, y0 = 14, 2, 34, 76
-    cx = x0
-    for ch in "EGI":
-        rows = LETTERS[ch]
-        for r, row in enumerate(rows):
-            for c, v in enumerate(row):
-                if v == "1":
-                    b.append(f'<rect class="fade" style="animation-delay:{1.1+0.02*r}s" x="{cx+c*(cell+gap)}" y="{y0+r*(cell+gap)}" '
-                             f'width="{cell}" height="{cell}" rx="2" fill="url(#g)"/>')
-        cx += len(rows[0]) * (cell + gap) + 12
-    # info column
-    ix, iy = 306, 72
-    p, _ = runs([("egi", t["green"]), ("@", t["muted"]), ("tirana", t["green"])], ix, iy, "mono", 15)
-    b.append(f'<g class="fade" style="animation-delay:1.1s">{p}'
-             f'<path d="M{ix} {iy+10} H{ix+width("egi@tirana", "mono", 15)}" stroke="{t["muted"]}" stroke-dasharray="2 3"/></g>')
-    for i, (k, v) in enumerate(INFO):
-        y = iy + 34 + i * 25
-        kp = text(k, ix, y, "mono", 15, t["blue"])[0]
-        vp = text(v, ix + 84, y, "mono", 15, t["termfg"])[0]
-        b.append(f'<g class="fade" style="animation-delay:{1.2+i*0.07}s">{kp}{vp}</g>')
-    for i, c in enumerate(["fg", "muted", "green", "green2", "blue", "purple", "orange", "border"]):
-        b.append(f'<rect class="fade" style="animation-delay:2s" x="{ix+i*26}" y="{iy+150}" width="22" height="14" rx="2" fill="{t[c]}"/>')
-    # final prompt with cursor
-    p, x = runs([("egi@tirana", t["green"]), (":", t["muted"]), ("~", t["blue"]), ("$ ", t["muted"])], 24, H - 46, "mono", 15)
-    b.append(f'<g class="fade" style="animation-delay:2.2s">{p}<rect class="cur" x="{x+2:.1f}" y="{H-60}" width="9" height="17" fill="{t["green"]}"/></g>')
-    style = (".typing{animation:ty .9s steps(8) .2s forwards}@keyframes ty{to{width:780px}}"
-             ".fade{opacity:0;animation:fd .35s ease-out forwards}@keyframes fd{to{opacity:1}}"
-             ".grow{opacity:0;animation:fd .4s ease-out forwards}"
-             ".cur{animation:bl 1.1s steps(1) infinite}@keyframes bl{50%{opacity:0}}" + REDUCED)
-    return svg(W, H, "".join(b), style)
-
-
-# ---------------- Option B: data dashboard ----------------
-def option_b_hero(t, monthly=MONTHLY, total=527):
-    W, H, b = 780, 250, []
-    b.append(f'<defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{t["green2"]}" stop-opacity=".35"/>'
-             f'<stop offset="1" stop-color="{t["green2"]}" stop-opacity="0"/></linearGradient>'
-             f'<clipPath id="c"><rect x="1" y="1" width="{W-2}" height="{H-2}" rx="6"/></clipPath></defs>')
-    b.append(f'<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="6" fill="{t["canvas"]}" stroke="{t["border"]}"/>')
-    # area chart of monthly activity (sqrt scale), across the lower half
-    top = max(v for _, v in monthly) or 1
-    pts = [(i * (W / (len(monthly) - 1)), H - 34 - 110 * (v / top) ** 0.5) for i, (_, v) in enumerate(monthly)]
-    d = f"M{pts[0][0]:.1f} {pts[0][1]:.1f}"
-    for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
-        mx = (x1 + x2) / 2
-        d += f" C{mx:.1f} {y1:.1f} {mx:.1f} {y2:.1f} {x2:.1f} {y2:.1f}"
-    b.append(f'<g clip-path="url(#c)"><path d="{d} L{W} {H} L0 {H} Z" fill="url(#a)"/>'
-             f'<path class="draw" d="{d}" fill="none" stroke="{t["green2"]}" stroke-width="2.2"/></g>')
-    for i, (m, _) in enumerate(monthly[1:-1], 1):
-        b.append(text(m, pts[i][0], H - 12, "mono", 11, t["muted"], "middle")[0])
-    # identity
-    b.append(text("Egi", 32, 74, "sans6", 46, t["fg"])[0])
-    b.append(text("AI/ML Engineer · Tirana, Albania", 34, 106, "sans", 18, t["muted"])[0])
-    x = 34
-    for chip, col in [("agentic AI", "green"), ("RAG", "blue"), ("NLP", "purple"), ("credit-risk ML", "orange")]:
-        w = width(chip, "mono", 13) + 22
-        b.append(f'<rect x="{x}" y="122" width="{w:.1f}" height="26" rx="13" fill="none" stroke="{t[col]}"/>')
-        b.append(text(chip, x + 11, 140, "mono", 13, t[col])[0])
-        x += w + 8
-    # headline stat
-    b.append(text(str(total), W - 32, 78, "sans6", 46, t["fg"], "end")[0])
-    b.append(text("contributions · last 12 months", W - 32, 102, "mono", 12, t["muted"], "end")[0])
-    style = (".draw{stroke-dasharray:1400;stroke-dashoffset:1400;animation:dr 1.8s ease-out .2s forwards}"
-             "@keyframes dr{to{stroke-dashoffset:0}}" + REDUCED)
-    return svg(W, H, "".join(b), style)
-
-
-BOOK = ("M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7"
-        ".75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25"
-        ".25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z")
-
-
-def option_b_card(t, name, desc, tags, accent):
-    W, H, b = 380, 150, []
-    b.append(f'<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="6" fill="{t["canvas"]}" stroke="{t["border"]}"/>')
-    b.append(f'<path transform="translate(18 20)" fill="{t["muted"]}" d="{BOOK}"/>')
-    p, x = text(name, 42, 34, "sans6", 17, t["blue"])
-    b.append(p)
-    w = width("Public", "sans5", 11) + 14
-    b.append(f'<rect x="{x+10:.1f}" y="21" width="{w:.1f}" height="19" rx="9.5" fill="none" stroke="{t["border"]}"/>')
-    b.append(text("Public", x + 17, 34.5, "sans5", 11, t["muted"])[0])
-    for i, line in enumerate(wrap(desc, "sans", 14.5, W - 36)[:3]):
-        b.append(text(line, 18, 64 + i * 21, "sans", 14.5, t["muted"])[0])
-    b.append(f'<circle cx="24" cy="{H-21}" r="6" fill="{t[accent]}"/>')
-    b.append(text("  ·  ".join(tags), 38, H - 16, "sans", 13, t["muted"])[0])
-    return svg(W, H, "".join(b))
-
-
-# ---------------- Option C: system architecture ----------------
-def node(t, x, y, w, h, label, col, sub=None, strong=False):
-    out = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="{t["subtle"]}" stroke="{t[col]}" stroke-width="{1.6 if strong else 1.2}"/>']
-    if sub:
-        out.append(text(label, x + w / 2, y + h / 2 - 3, "sans6" if strong else "sans5", 15, t["fg"], "middle")[0])
-        out.append(text(sub, x + w / 2, y + h / 2 + 15, "mono", 11.5, t["muted"], "middle")[0])
-    else:
-        out.append(text(label, x + w / 2, y + h / 2 + 5, "sans6" if strong else "sans5", 14.5, t["fg"], "middle")[0])
+# ---------------- hero ----------------
+def particle_wave(t, x0, x1, y0, y1, seed=7):
+    """Dotted 3D-ish wave field, fading in from the left (mockup 03)."""
+    rnd, out = random.Random(seed), []
+    rows, cols = 26, 70
+    for r in range(rows):
+        depth = r / (rows - 1)
+        for c in range(cols):
+            u = c / (cols - 1)
+            x = x0 + u * (x1 - x0) + depth * 30
+            y = (y0 + (y1 - y0) * (0.25 + 0.6 * depth)
+                 + 26 * math.sin(u * 5.2 + depth * 2.4) * (0.4 + depth)
+                 - 34 * math.exp(-((u - 0.75) ** 2) / 0.03) * (1 - depth))
+            fade = min(1, u * 1.6) * (0.35 + 0.65 * depth)
+            if rnd.random() > 0.15 + 0.75 * fade:
+                continue
+            col = t["teal"] if (u + rnd.random() * 0.3) < 0.75 else t["purple"]
+            out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{0.6 + 0.9 * depth:.2f}" fill="{col}" opacity="{0.25 + 0.6 * fade * t["dots"]:.2f}"/>')
     return "".join(out)
 
 
-def option_c(t):
-    W, H, b = 780, 320, []
-    s = -70  # vertical shift: diagram has no title of its own
-    cols = [(0, "DATA"), (290, "MODELS"), (580, "PRODUCTS")]
-    for x, lab in cols:
-        b.append(text(lab, x + 100, 104 + s, "mono", 12, t["muted"], "middle")[0])
-    for i, (name, _, _, col, src, model) in enumerate(PROJECTS):
-        y = 118 + s + i * 66
-        b.append(node(t, 0, y, 200, 48, src, "border"))
-        label, _, sub = model.partition(" · ")
-        b.append(node(t, 290, y, 200, 48, label, col, sub or None))
-        b.append(node(t, 580, y, 200, 48, name, col, strong=True))
-        for x1, x2 in [(200, 290), (490, 580)]:
-            b.append(f'<path class="flow" d="M{x1} {y+24} H{x2-6}" stroke="{t[col]}" stroke-width="1.6" stroke-dasharray="4 5"/>')
-            b.append(f'<path d="M{x2-7} {y+19} L{x2} {y+24} L{x2-7} {y+29}" fill="none" stroke="{t[col]}" stroke-width="1.6"/>')
-    style = (".flow{animation:fl 1.2s linear infinite}@keyframes fl{to{stroke-dashoffset:-18}}" + REDUCED)
-    return svg(W + 2, H + 2, f'<g transform="translate(1 1)">{"".join(b)}</g>', style)
+def hero(t):
+    W, H, b = 780, 300, []
+    b.append(f'<defs><linearGradient id="hl" x1="0" x2="1"><stop offset="0" stop-color="{t["teal"]}"/>'
+             f'<stop offset="1" stop-color="{t["purple"]}"/></linearGradient>'
+             f'<clipPath id="card"><rect x="1" y="1" width="{W-2}" height="{H-2}" rx="12"/></clipPath>'
+             f'<clipPath id="ph"><rect x="24" y="24" width="184" height="252" rx="10"/></clipPath></defs>')
+    b.append(f'<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="12" fill="{t["card"]}" stroke="{t["border"]}"/>')
+    b.append(f'<g clip-path="url(#card)">{particle_wave(t, 360, 800, 10, 300)}</g>')
+    # photo or initials
+    if PHOTO.exists():
+        data = base64.b64encode(PHOTO.read_bytes()).decode()
+        b.append(f'<image clip-path="url(#ph)" x="24" y="24" width="184" height="252" preserveAspectRatio="xMidYMid slice" '
+                 f'href="data:image/jpeg;base64,{data}"/>')
+    else:
+        b.append(f'<rect x="24" y="24" width="184" height="252" rx="10" fill="{t["subtle"]}" stroke="{t["border"]}"/>')
+        b.append(text("EG", 116, 168, "sans6", 64, t["muted"], "middle")[0])
+    x = 240
+    b.append(text(NAME, x, 76, "sans6", 36, t["fg"])[0])
+    b.append(text(ROLE, x + 1, 104, "sans", 16, t["muted"])[0])
+    b.append(text(TAGLINE[0], x, 160, "sans", 30, t["fg"])[0])
+    p, x2 = text(TAGLINE[1], x, 198, "sans", 30, t["fg"])
+    b.append(p)
+    b.append(text(TAGLINE[2], x2, 198, "sans5", 30, "url(#hl)")[0])
+    cx = x + 1
+    for chip in CHIPS:
+        w = width(chip, "sans5", 12.5) + 24
+        b.append(f'<rect x="{cx:.1f}" y="232" width="{w:.1f}" height="26" rx="13" fill="{t["card"]}" stroke="{t["border"]}"/>')
+        b.append(text(chip, cx + 12, 249.5, "sans5", 12.5, t["fg"])[0])
+        cx += w + 8
+    return svg(W, H, "".join(b))
 
 
-def build_live(monthly=MONTHLY, total=527):
-    """Assets that depend on live activity data."""
+# ---------------- facts strip ----------------
+def facts(t):
+    W, H, b = 780, 84, []
+    b.append(f'<path d="M0 .5H{W}M0 {H-.5}H{W}" stroke="{t["border"]}"/>')
+    # columns sized to their content, with equal gaps (dividers sit mid-gap)
+    widths = [36 + max(width(l1, "sans5", 14), width(l2, "sans", 12.5)) for _, l1, l2 in FACTS]
+    gap = (W - 16 - sum(widths)) / (len(FACTS) - 1)
+    x = 8
+    for i, ((ic, l1, l2), w) in enumerate(zip(FACTS, widths)):
+        if i:
+            b.append(f'<path d="M{x - gap / 2:.1f} 22V62" stroke="{t["border"]}"/>')
+        b.append(icon(ic, x, 28, t["muted"]))
+        b.append(text(l1, x + 36, 38, "sans5", 14, t["fg"])[0])
+        b.append(text(l2, x + 36, 58, "sans", 12.5, t["muted"])[0])
+        x += w + gap
+    return svg(W, H, "".join(b))
+
+
+# ---------------- problems -> systems (timeline) ----------------
+def problems(t):
+    W, H, b = 780, 268, []
+    b.append(f'<path d="M14 30V238" stroke="{t["border"]}" stroke-width="1.5"/>')
+    for i, (_, name, prob, desc, _, acc, _) in enumerate(PROJECTS):
+        y, col = 34 + i * 68, accent(t, acc)
+        b.append(f'<circle cx="14" cy="{y}" r="7" fill="{col}" stroke="{t["card"]}" stroke-width="3"/>')
+        b.append(text(prob, 44, y + 5, "sans5", 17, t["fg"])[0])
+        b.append(text(desc, 44, y + 28, "sans", 14, t["muted"])[0])
+        w = width(name, "sans5", 14) + 34
+        b.append(f'<rect x="{W-2-w:.1f}" y="{y-11}" width="{w:.1f}" height="32" rx="16" fill="none" stroke="{col}" stroke-width="1.4"/>')
+        b.append(text(name, W - 2 - w / 2, y + 10, "sans5", 14, col, "middle")[0])
+    return svg(W, H, "".join(b))
+
+
+# ---------------- work cards with generative thumbnails ----------------
+def art(kind, t, col, w, h, seed):
+    rnd, o = random.Random(seed), []
+    if kind == "lines":  # stacked text-like lines: documents / retrieval
+        for i in range(9):
+            y = 16 + i * 11
+            for j in range(rnd.randint(2, 4)):
+                x = 14 + j * 30 + rnd.randint(0, 6)
+                o.append(f'<rect x="{x}" y="{y}" width="{rnd.randint(10, 26)}" height="4" rx="2" fill="{col}" opacity="{0.25 + 0.6 * rnd.random():.2f}"/>')
+    elif kind == "contours":  # flowing contour lines: risk surfaces
+        for i in range(14):
+            d = f"M-10 {10 + i * 8}"
+            for k in range(1, 7):
+                d += f" Q{k * 24 - 12} {10 + i * 8 + rnd.randint(-14, 14)} {k * 24} {10 + i * 8 + rnd.randint(-6, 6)}"
+            o.append(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="1" opacity="{0.3 + 0.04 * i:.2f}"/>')
+    elif kind == "network":  # nodes + edges: matching
+        pts = [(rnd.uniform(10, w - 10), rnd.uniform(10, h - 10)) for _ in range(18)]
+        for i, (x1, y1) in enumerate(pts):
+            for x2, y2 in pts[i + 1:]:
+                if math.hypot(x2 - x1, y2 - y1) < 42:
+                    o.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{col}" stroke-width=".8" opacity=".5"/>')
+        o += [f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.4" fill="{col}"/>' for x, y in pts]
+    elif kind == "waves":  # load curves: energy
+        for i in range(7):
+            d = " ".join(f"{'M' if k == 0 else 'L'}{k * 4} {h * 0.75 - 8 * i - 14 * math.sin(k / 5 + i) - 6 * math.sin(k / 2.1):.1f}" for k in range(w // 4 + 1))
+            o.append(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="1.2" opacity="{0.25 + 0.1 * i:.2f}"/>')
+    return "".join(o)
+
+
+def card(t, slug, name, tags, acc, kind):
+    W, H, b = 380, 104, []
+    col = accent(t, acc)
+    title = CARD_TITLES.get(slug, name)
+    b.append(f'<defs><clipPath id="th"><rect x="1" y="1" width="110" height="{H-2}" rx="10"/></clipPath></defs>')
+    b.append(f'<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="10" fill="{t["card"]}" stroke="{t["border"]}"/>')
+    b.append(f'<g clip-path="url(#th)"><rect x="0" y="0" width="112" height="{H}" fill="{t["subtle"]}"/>{art(kind, t, col, 112, H, zlib.crc32(slug.encode()))}</g>')
+    b.append(f'<path d="M111 1V{H-1}" stroke="{col}" stroke-width="2"/>')
+    b.append(text(title, 132, 44, "sans6", 18, t["fg"])[0])
+    b.append(text(tags, 132, 70, "sans", 13, t["muted"])[0])
+    b.append(icon("arrow", W - 36, H - 34, t["muted"], 0.8))
+    return svg(W, H, "".join(b))
+
+
+# ---------------- link buttons ----------------
+def link_button(t, label, ic):
+    w = int(width(label, "sans5", 13) + 52)
+    b = [f'<rect x=".5" y=".5" width="{w-1}" height="31" rx="16" fill="{t["card"]}" stroke="{t["border"]}"/>',
+         icon(ic, 12, 7, t["muted"], 0.75), text(label, 36, 21, "sans5", 13, t["fg"])[0]]
+    return svg(w, 32, "".join(b))
+
+
+# ---------------- contribution heatmap (live) ----------------
+def levels(counts):
+    """Map daily counts to 0..4 like GitHub: 0 = none, then quartiles of non-zero days."""
+    nz = sorted(c for c in counts if c)
+    if not nz:
+        return [0] * len(counts)
+    q = [nz[int(len(nz) * f) - 1 if int(len(nz) * f) else 0] for f in (0.25, 0.5, 0.75)]
+    return [0 if c == 0 else 1 + sum(c > v for v in q) for c in counts]
+
+
+def heatmap(t, weeks):
+    """weeks: list of weeks, each a list of (YYYY-MM-DD, count) starting on Sunday."""
+    cell, gap, x0, y0 = 11, 3, 34, 26
+    W, H, b = 780, 152, []
+    lv = levels([c for w in weeks for _, c in w])
+    k, last_month = 0, None
+    for i, wk in enumerate(weeks):
+        x = x0 + i * (cell + gap)
+        month = wk[0][0][5:7]
+        if month != last_month and i < len(weeks) - 2:
+            b.append(text("JanFebMarAprMayJunJulAugSepOctNovDec"[(int(month) - 1) * 3:int(month) * 3], x, 16, "sans", 11, t["muted"])[0])
+            last_month = month
+        for date, _ in wk:
+            d = (dt.date.fromisoformat(date).weekday() + 1) % 7  # row: Sunday = 0
+            b.append(f'<rect x="{x}" y="{y0 + d * (cell + gap)}" width="{cell}" height="{cell}" rx="2" fill="{t["heat"][lv[k]]}"/>')
+            k += 1
+    for d, lab in [(1, "Mon"), (3, "Wed"), (5, "Fri")]:
+        b.append(text(lab, 0, y0 + d * (cell + gap) + 9, "sans", 10.5, t["muted"])[0])
+    lx = W - 4 - 5 * (cell + gap) - width("More", "sans", 11)
+    b.append(text("Less", lx - 6, H - 6, "sans", 11, t["muted"], "end")[0])
+    for i in range(5):
+        b.append(f'<rect x="{lx + i * (cell + gap)}" y="{H - 16}" width="{cell}" height="{cell}" rx="2" fill="{t["heat"][i]}"/>')
+    b.append(text("More", lx + 5 * (cell + gap) + 2, H - 6, "sans", 11, t["muted"])[0])
+    total = sum(c for w in weeks for _, c in w)
+    b.append(text(f"{total} contributions in the last year", 0, H - 6, "sans", 11, t["muted"])[0])
+    return svg(W, H, "".join(b))
+
+
+def sample_weeks():
+    """Deterministic placeholder calendar for local previews (the Action draws real data)."""
+    rnd, start = random.Random(3), dt.date(2025, 12, 14)
+    return [[((start + dt.timedelta(w * 7 + d)).isoformat(), rnd.choice([0, 0, 0, 1, 2, 4, 9])) for d in range(7)] for w in range(53)]
+
+
+def build_live(weeks):
     for th, t in THEMES.items():
-        (OUT / f"hero-{th}.svg").write_text(option_b_hero(t, monthly, total))
+        (OUT / f"heatmap-{th}.svg").write_text(heatmap(t, weeks))
 
 
 def build_static():
-    """Assets that only change when the content here changes."""
     for th, t in THEMES.items():
-        for name, desc, tags, accent, *_ in PROJECTS:
-            slug = name.lower().replace(" ", "-")
-            (OUT / f"card-{slug}-{th}.svg").write_text(option_b_card(t, name, desc, tags, accent))
-        (OUT / f"architecture-{th}.svg").write_text(option_c(t))
-        (OUT / f"about-{th}.svg").write_text(option_a(t))
+        (OUT / f"hero-{th}.svg").write_text(hero(t))
+        (OUT / f"facts-{th}.svg").write_text(facts(t))
+        (OUT / f"problems-{th}.svg").write_text(problems(t))
+        for slug, name, _, _, tags, acc, kind in PROJECTS:
+            (OUT / f"card-{slug}-{th}.svg").write_text(card(t, slug, name, tags, acc, kind))
+        for slug, label, ic in LINKS:
+            (OUT / f"link-{slug}-{th}.svg").write_text(link_button(t, label, ic))
 
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     build_static()
-    build_live()
     print(sorted(p.name for p in OUT.iterdir()))
