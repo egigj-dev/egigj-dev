@@ -1,4 +1,6 @@
-"""Build the profile SVGs: hero, facts strip, problems -> systems, work cards, links, heatmap.
+"""Build the profile SVGs: hero, facts strip, problems -> systems, work cards, link buttons.
+
+Run locally after editing the content below: python3 scripts/profile_svgs.py
 
 Each asset is written in a light and a dark variant; the README swaps them with <picture>.
 
@@ -9,7 +11,6 @@ Variables:
   PROJECTS  - (slug, name, problem, one-line problem description, card tags, accent, art)
   LINKS     - (slug, label, icon) for the link buttons
 """
-import datetime as dt
 import math
 import zlib
 import random
@@ -35,7 +36,7 @@ PROJECTS = [
      "AWS · Forecasting", "teal", "waves"),
 ]
 CARD_TITLES = {"credit-risk": "Credit Risk Platform"}
-LINKS = [("website", "Website", "globe"), ("linkedin", "LinkedIn", "in"),
+LINKS = [("linkedin", "LinkedIn", "in"),
          ("github", "GitHub", "code"), ("blog", "Blog", "book")]
 REDUCED = "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
 
@@ -186,56 +187,6 @@ def link_button(t, label, ic):
     b = [f'<rect x=".5" y=".5" width="{w-1}" height="31" rx="16" fill="{t["card"]}" stroke="{t["border"]}"/>',
          icon(ic, 12, 7, t["muted"], 0.75), text(label, 38, 21.5, "sans5", 14.5, t["fg"])[0]]
     return svg(w, 32, "".join(b))
-
-
-# ---------------- contribution heatmap (live) ----------------
-def levels(counts):
-    """Map daily counts to 0..4 like GitHub: 0 = none, then quartiles of non-zero days."""
-    nz = sorted(c for c in counts if c)
-    if not nz:
-        return [0] * len(counts)
-    q = [nz[int(len(nz) * f) - 1 if int(len(nz) * f) else 0] for f in (0.25, 0.5, 0.75)]
-    return [0 if c == 0 else 1 + sum(c > v for v in q) for c in counts]
-
-
-def heatmap(t, weeks):
-    """weeks: list of weeks, each a list of (YYYY-MM-DD, count) starting on Sunday."""
-    cell, gap, x0, y0 = 11, 3, 34, 26
-    W, H, b = 780, 152, []
-    lv = levels([c for w in weeks for _, c in w])
-    k, last_month = 0, None
-    for i, wk in enumerate(weeks):
-        x = x0 + i * (cell + gap)
-        month = wk[0][0][5:7]
-        if month != last_month and i < len(weeks) - 2:
-            b.append(text("JanFebMarAprMayJunJulAugSepOctNovDec"[(int(month) - 1) * 3:int(month) * 3], x, 16, "sans", 12.5, t["muted"])[0])
-            last_month = month
-        for date, _ in wk:
-            d = (dt.date.fromisoformat(date).weekday() + 1) % 7  # row: Sunday = 0
-            b.append(f'<rect x="{x}" y="{y0 + d * (cell + gap)}" width="{cell}" height="{cell}" rx="2" fill="{t["heat"][lv[k]]}"/>')
-            k += 1
-    for d, lab in [(1, "Mon"), (3, "Wed"), (5, "Fri")]:
-        b.append(text(lab, 0, y0 + d * (cell + gap) + 9, "sans", 12, t["muted"])[0])
-    lx = W - 4 - 5 * (cell + gap) - width("More", "sans", 12.5)
-    b.append(text("Less", lx - 6, H - 6, "sans", 12.5, t["muted"], "end")[0])
-    for i in range(5):
-        b.append(f'<rect x="{lx + i * (cell + gap)}" y="{H - 16}" width="{cell}" height="{cell}" rx="2" fill="{t["heat"][i]}"/>')
-    b.append(text("More", lx + 5 * (cell + gap) + 2, H - 6, "sans", 12.5, t["muted"])[0])
-    total = sum(c for w in weeks for _, c in w)
-    b.append(text(f"{total} contributions in the last year", 0, H - 6, "sans", 12.5, t["muted"])[0])
-    return svg(W, H, "".join(b))
-
-
-def sample_weeks():
-    """Deterministic placeholder calendar for local previews (the Action draws real data)."""
-    rnd, start = random.Random(3), dt.date(2025, 12, 14)
-    return [[((start + dt.timedelta(w * 7 + d)).isoformat(), rnd.choice([0, 0, 0, 1, 2, 4, 9])) for d in range(7)] for w in range(53)]
-
-
-def build_live(weeks):
-    """Assets redrawn daily: the contribution heatmap."""
-    for th, t in THEMES.items():
-        (OUT / f"heatmap-{th}.svg").write_text(heatmap(t, weeks))
 
 
 def build_static():
