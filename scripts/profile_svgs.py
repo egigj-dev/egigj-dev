@@ -15,12 +15,12 @@ OUT = Path(__file__).resolve().parent.parent / "assets"
 MONTHLY = [("J", 40), ("F", 62), ("M", 38), ("A", 18), ("M", 40), ("J", 16),
            ("J", 17), ("A", 15), ("S", 0), ("O", 64), ("N", 200), ("D", 17)]
 INFO = [("role", "AI/ML Engineer"), ("location", "Tirana, Albania"),
-        ("focus", "NLP · RAG · credit-risk ML"), ("data", "Python · PostgreSQL · pgvector"),
+        ("focus", "agentic AI · RAG · NLP · risk ML"), ("data", "Python · PostgreSQL · pgvector"),
         ("ml", "CatBoost · XGBoost · SHAP · YOLO"), ("cloud", "AWS · Docker"),
         ("speaks", "sq · en · it"), ("studied", "Computer Eng. @ ITU")]
 PROJECTS = [
-    ("BoABot", "Albanian-language banking assistant; answers only from retrieved, sentence-checked evidence.",
-     ["RAG", "pgvector", "bge-m3"], "green", "Albanian regulations", "RAG · bge-m3"),
+    ("BoABot", "Albanian voice & text banking assistant that routes each turn (answer, clarify or hand off), grounded in retrieved evidence.",
+     ["RAG", "tool calls", "voice"], "green", "Albanian regulations", "RAG + routing · tool calls · handoff"),
     ("Credit Risk Platform", "Default and NPL early-warning scoring with SHAP explanations and drift monitoring.",
      ["CatBoost", "XGBoost", "SHAP"], "blue", "loan & customer data", "CatBoost · SHAP"),
     ("jagent", "Collects job postings, ranks them against a profile and explains a shortlist.",
@@ -52,22 +52,23 @@ LETTERS = {
 
 
 def option_a(t, total=527):
-    W, H, b = 780, 410, []
+    W, H, b = 780, 420, []
     b.append(f'<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
              f'<stop offset="0" stop-color="{t["green"]}"/><stop offset=".55" stop-color="{t["blue"]}"/>'
              f'<stop offset="1" stop-color="{t["purple"]}"/></linearGradient>'
              f'<clipPath id="type"><rect x="0" y="0" width="0" height="{H}" class="typing"/></clipPath></defs>')
-    b.append(f'<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="10" fill="{t["term"]}" stroke="{t["border"]}"/>')
-    b.append(f'<path d="M.5 36 H{W-.5}" stroke="{t["border"]}"/>')
-    for i, c in enumerate(["#ff5f57", "#febc2e", "#28c840"]):
-        b.append(f'<circle cx="{20+i*20}" cy="18" r="6" fill="{c}"/>')
-    b.append(text("egi@tirana: ~", W / 2, 23, "mono", 13, t["muted"], "middle")[0])
-    # typed command
-    p, x = runs([("egi@tirana", t["green"]), (":", t["muted"]), ("~", t["blue"]), ("$ ", t["muted"])], 24, 68, "mono", 15)
+    b.append(f'<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="6" fill="{t["term"]}" stroke="{t["border"]}"/>')
+    # tmux-style status bar
+    b.append(f'<path d="M.5 {H-30} H{W-.5} V{H-6.5} A6 6 0 0 1 {W-6.5} {H-.5} H6.5 A6 6 0 0 1 .5 {H-6.5} Z" fill="{t["subtle"]}" stroke="{t["border"]}"/>')
+    p, x = runs([("[egi] ", t["green"]), ("0:neofetch* ", t["termfg"]), ("1:notebooks  2:aws", t["muted"])], 14, H - 11, "mono", 12.5)
     b.append(p)
-    b.append(f'<g clip-path="url(#type)">{text("neofetch", x, 68, "mono", 15, t["termfg"])[0]}</g>')
+    b.append(text("ai/ml · tirana", W - 14, H - 11, "mono", 12.5, t["muted"], "end")[0])
+    # typed command
+    p, x = runs([("egi@tirana", t["green"]), (":", t["muted"]), ("~", t["blue"]), ("$ ", t["muted"])], 24, 36, "mono", 15)
+    b.append(p)
+    b.append(f'<g clip-path="url(#type)">{text("neofetch", x, 36, "mono", 15, t["termfg"])[0]}</g>')
     # block letters EGI with gradient
-    cell, gap, x0, y0 = 14, 2, 34, 150
+    cell, gap, x0, y0 = 14, 2, 34, 118
     cx = x0
     for ch in "EGI":
         rows = LETTERS[ch]
@@ -78,7 +79,7 @@ def option_a(t, total=527):
                              f'width="{cell}" height="{cell}" rx="2" fill="url(#g)"/>')
         cx += len(rows[0]) * (cell + gap) + 12
     # info column
-    ix, iy = 316, 104
+    ix, iy = 316, 72
     p, _ = runs([("egi", t["green"]), ("@", t["muted"]), ("tirana", t["green"])], ix, iy, "mono", 15)
     b.append(f'<g class="fade" style="animation-delay:1.1s">{p}'
              f'<path d="M{ix} {iy+10} H{ix+width("egi@tirana", "mono", 15)}" stroke="{t["muted"]}" stroke-dasharray="2 3"/></g>')
@@ -90,8 +91,8 @@ def option_a(t, total=527):
     for i, c in enumerate(["fg", "muted", "green", "green2", "blue", "purple", "orange", "border"]):
         b.append(f'<rect class="fade" style="animation-delay:2s" x="{ix+i*26}" y="{iy+262}" width="22" height="14" rx="2" fill="{t[c]}"/>')
     # final prompt with cursor
-    p, x = runs([("egi@tirana", t["green"]), (":", t["muted"]), ("~", t["blue"]), ("$ ", t["muted"])], 24, H - 22, "mono", 15)
-    b.append(f'<g class="fade" style="animation-delay:2.2s">{p}<rect class="cur" x="{x+2:.1f}" y="{H-36}" width="9" height="17" fill="{t["green"]}"/></g>')
+    p, x = runs([("egi@tirana", t["green"]), (":", t["muted"]), ("~", t["blue"]), ("$ ", t["muted"])], 24, H - 46, "mono", 15)
+    b.append(f'<g class="fade" style="animation-delay:2.2s">{p}<rect class="cur" x="{x+2:.1f}" y="{H-60}" width="9" height="17" fill="{t["green"]}"/></g>')
     style = (".typing{animation:ty .9s steps(8) .2s forwards}@keyframes ty{to{width:780px}}"
              ".fade{opacity:0;animation:fd .35s ease-out forwards}@keyframes fd{to{opacity:1}}"
              ".grow{opacity:0;animation:fd .4s ease-out forwards}"
@@ -121,7 +122,7 @@ def option_b_hero(t, monthly=MONTHLY, total=527):
     b.append(text("Egi", 32, 74, "sans6", 46, t["fg"])[0])
     b.append(text("AI/ML Engineer · Tirana, Albania", 34, 106, "sans", 18, t["muted"])[0])
     x = 34
-    for chip, col in [("NLP", "green"), ("RAG", "blue"), ("credit-risk ML", "purple"), ("AWS", "orange")]:
+    for chip, col in [("agentic AI", "green"), ("RAG", "blue"), ("NLP", "blue"), ("credit-risk ML", "purple"), ("AWS", "orange")]:
         w = width(chip, "mono", 13) + 22
         b.append(f'<rect x="{x}" y="122" width="{w:.1f}" height="26" rx="13" fill="none" stroke="{t[col]}"/>')
         b.append(text(chip, x + 11, 140, "mono", 13, t[col])[0])
@@ -175,7 +176,8 @@ def option_c(t):
     for i, (name, _, _, col, src, model) in enumerate(PROJECTS):
         y = 118 + s + i * 66
         b.append(node(t, 0, y, 200, 48, src, "border"))
-        b.append(node(t, 290, y, 200, 48, model.split(" · ")[0], col, model.split(" · ")[1] if " · " in model else None))
+        label, _, sub = model.partition(" · ")
+        b.append(node(t, 290, y, 200, 48, label, col, sub or None))
         b.append(node(t, 580, y, 200, 48, name, col, strong=True))
         for x1, x2 in [(200, 290), (490, 580)]:
             b.append(f'<path class="flow" d="M{x1} {y+24} H{x2-6}" stroke="{t[col]}" stroke-width="1.6" stroke-dasharray="4 5"/>')
