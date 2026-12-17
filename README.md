@@ -10,7 +10,7 @@
 
 #### Pinned work
 
-<a href="https://github.com/egigj-dev/albanian-banking-assistant"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-boabot-dark.svg?v=3"><img src="assets/card-boabot-light.svg?v=3" width="49%" alt="BoABot: Albanian voice and text banking assistant that routes each turn, grounded in retrieved evidence"></picture></a>
+<a href="https://github.com/egigj-dev/albanian-banking-assistant"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-boabot-dark.svg?v=4"><img src="assets/card-boabot-light.svg?v=4" width="49%" alt="BoABot: Albanian voice and text banking assistant that routes each turn, grounded in retrieved evidence"></picture></a>
 <a href="https://github.com/egigj-dev/credit-risk-platform"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-credit-risk-platform-dark.svg?v=3"><img src="assets/card-credit-risk-platform-light.svg?v=3" width="49%" alt="Credit Risk Platform: default and NPL scoring with SHAP"></picture></a>
 <a href="https://github.com/egigj-dev/jagent"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-jagent-dark.svg?v=3"><img src="assets/card-jagent-light.svg?v=3" width="49%" alt="jagent: ranks job postings against a profile"></picture></a>
 <a href="https://github.com/remida-egi-klea-s-greentrack/greentrack-gyals"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-greentrack-dark.svg?v=3"><img src="assets/card-greentrack-light.svg?v=3" width="49%" alt="GreenTrack: electricity forecasting on AWS (team project)"></picture></a>

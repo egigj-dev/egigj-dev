@@ -19,7 +19,7 @@ INFO = [("role", "AI/ML Engineer"), ("location", "Tirana, Albania"),
         ("ml", "CatBoost · XGBoost · SHAP · YOLO"), ("cloud", "AWS · Docker"),
         ("speaks", "sq · en · it"), ("studied", "Computer Eng. @ ITU")]
 PROJECTS = [
-    ("BoABot", "Albanian voice & text banking assistant that routes each turn (answer, clarify or hand off), grounded in retrieved evidence.",
+    ("BoABot", "Albanian voice & text banking assistant: routes each turn to answer, clarify or hand off, grounded in evidence.",
      ["RAG", "tool calls", "voice"], "green", "Albanian regulations", "RAG + routing · tool calls · handoff"),
     ("Credit Risk Platform", "Default and NPL early-warning scoring with SHAP explanations and drift monitoring.",
      ["CatBoost", "XGBoost", "SHAP"], "blue", "loan & customer data", "CatBoost · SHAP"),
