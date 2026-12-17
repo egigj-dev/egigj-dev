@@ -1,40 +1,11 @@
-<a href="https://egigj-dev.github.io">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/whoami-dark.svg?v=3">
-    <img src="assets/whoami-light.svg?v=3" width="100%" alt="egi@tirana:~$ whoami — Egi, AI/ML engineer. Data, model, cloud.">
-  </picture>
-</a>
+<a href="https://egigj-dev.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/c-arch-dark.svg"><img src="assets/c-arch-light.svg" width="100%" alt="Architecture of Egi's work: data (Albanian regulations, loan data, job postings, smart-meter readings) flows through models (RAG, CatBoost and SHAP, embeddings, forecasting) into products (BoABot, Credit Risk Platform, jagent, GreenTrack), on AWS, Docker, PostgreSQL and pgvector."></picture></a>
 
-```python
-egi = Engineer(
-    role="AI/ML engineer",
-    based_in="Tirana, Albania",
-    focus=["nlp", "rag", "credit-risk ml"],
-    data=["python", "postgresql", "pgvector", "power-bi"],
-    ml=["catboost", "xgboost", "shap", "yolo", "rf-detr"],
-    cloud=["aws", "docker"],
-)
-```
+<p align="center">
+<a href="https://github.com/egigj-dev/albanian-banking-assistant"><b>BoABot</b></a> ·
+<a href="https://github.com/egigj-dev/credit-risk-platform"><b>Credit Risk Platform</b></a> ·
+<a href="https://github.com/egigj-dev/jagent"><b>jagent</b></a> ·
+<a href="https://github.com/remida-egi-klea-s-greentrack/greentrack-gyals"><b>GreenTrack</b></a> ·
+<a href="https://github.com/egigj-dev/TiranaTips"><b>TiranaTips</b></a>
+</p>
 
-#### Projects
-
-- **[BoABot](https://github.com/egigj-dev/albanian-banking-assistant)**: Albanian-language banking assistant that answers only from retrieved, sentence-checked evidence.
-- **[Credit Risk Platform](https://github.com/egigj-dev/credit-risk-platform)**: default and NPL early-warning scoring with SHAP explanations and drift monitoring.
-- **[jagent](https://github.com/egigj-dev/jagent)**: collects job postings, ranks them against a profile and explains a shortlist.
-- **[TiranaTips](https://github.com/egigj-dev/TiranaTips)**: multilingual city guide built on retrieval-augmented generation.
-- **[GreenTrack](https://github.com/remida-egi-klea-s-greentrack/greentrack-gyals)**: electricity consumption forecasting on AWS (team project; I built the ML & GenAI part).
-
-#### Activity
-
-<!-- stats:start -->
-```text
-$ ./stats egigj-dev
-contributions   527 in the last 12 months, on 62 days
-activity        ▄▄▅▅▄▄▃▃▄▄▃▃▃▃▃▃▁▁▅▅██▃▃
-                J F M A M J J A S O N D
-busiest month   2026-11
-public repos    14
-```
-<!-- stats:end -->
-
-<sub>Refreshed daily by a GitHub Action · [website](https://egigj-dev.github.io) · [blog](https://github.com/egigj-dev/my-blog)</sub>
+<p align="center"><a href="https://egigj-dev.github.io">website</a> · <a href="https://github.com/egigj-dev/my-blog">blog</a> · <a href="https://github.com/egigj-dev?tab=repositories">all repositories</a></p>
