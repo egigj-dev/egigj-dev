@@ -103,50 +103,50 @@ def hero(t):
         b.append(text("EG", 116, 168, "sans6", 64, t["muted"], "middle")[0])
     x = 240
     b.append(text(NAME, x, 76, "sans6", 36, t["fg"])[0])
-    b.append(text(ROLE, x + 1, 104, "sans", 16, t["muted"])[0])
+    b.append(text(ROLE, x + 1, 106, "sans", 17.5, t["muted"])[0])
     b.append(text(TAGLINE[0], x, 160, "sans", 30, t["fg"])[0])
     p, x2 = text(TAGLINE[1], x, 198, "sans", 30, t["fg"])
     b.append(p)
     b.append(text(TAGLINE[2], x2, 198, "sans5", 30, "url(#hl)")[0])
     cx = x + 1
     for chip in CHIPS:
-        w = width(chip, "sans5", 12.5) + 24
-        b.append(f'<rect x="{cx:.1f}" y="232" width="{w:.1f}" height="26" rx="13" fill="{t["card"]}" stroke="{t["border"]}"/>')
-        b.append(text(chip, cx + 12, 249.5, "sans5", 12.5, t["fg"])[0])
+        w = width(chip, "sans5", 14) + 26
+        b.append(f'<rect x="{cx:.1f}" y="232" width="{w:.1f}" height="30" rx="15" fill="{t["card"]}" stroke="{t["border"]}"/>')
+        b.append(text(chip, cx + 13, 252, "sans5", 14, t["fg"])[0])
         cx += w + 8
     return svg(W, H, "".join(b))
 
 
 # ---------------- facts strip ----------------
 def facts(t):
-    W, H, b = 780, 84, []
+    W, H, b = 780, 96, []
     b.append(f'<path d="M0 .5H{W}M0 {H-.5}H{W}" stroke="{t["border"]}"/>')
     # columns sized to their content, with equal gaps (dividers sit mid-gap)
-    widths = [36 + max(width(l1, "sans5", 14), width(l2, "sans", 12.5)) for _, l1, l2 in FACTS]
+    widths = [40 + max(width(l1, "sans5", 16.5), width(l2, "sans", 14.5)) for _, l1, l2 in FACTS]
     gap = (W - 16 - sum(widths)) / (len(FACTS) - 1)
     x = 8
     for i, ((ic, l1, l2), w) in enumerate(zip(FACTS, widths)):
         if i:
-            b.append(f'<path d="M{x - gap / 2:.1f} 22V62" stroke="{t["border"]}"/>')
-        b.append(icon(ic, x, 28, t["muted"]))
-        b.append(text(l1, x + 36, 38, "sans5", 14, t["fg"])[0])
-        b.append(text(l2, x + 36, 58, "sans", 12.5, t["muted"])[0])
+            b.append(f'<path d="M{x - gap / 2:.1f} 26V70" stroke="{t["border"]}"/>')
+        b.append(icon(ic, x, 32, t["muted"], 1.1))
+        b.append(text(l1, x + 40, 44, "sans5", 16.5, t["fg"])[0])
+        b.append(text(l2, x + 40, 66, "sans", 14.5, t["muted"])[0])
         x += w + gap
     return svg(W, H, "".join(b))
 
 
 # ---------------- problems -> systems (timeline) ----------------
 def problems(t):
-    W, H, b = 780, 268, []
-    b.append(f'<path d="M14 30V238" stroke="{t["border"]}" stroke-width="1.5"/>')
+    W, H, b = 780, 292, []
+    b.append(f'<path d="M14 30V262" stroke="{t["border"]}" stroke-width="1.5"/>')
     for i, (_, name, prob, desc, _, acc, _) in enumerate(PROJECTS):
-        y, col = 34 + i * 68, accent(t, acc)
+        y, col = 34 + i * 74, accent(t, acc)
         b.append(f'<circle cx="14" cy="{y}" r="7" fill="{col}" stroke="{t["card"]}" stroke-width="3"/>')
-        b.append(text(prob, 44, y + 5, "sans5", 17, t["fg"])[0])
-        b.append(text(desc, 44, y + 28, "sans", 14, t["muted"])[0])
-        w = width(name, "sans5", 14) + 34
+        b.append(text(prob, 44, y + 6, "sans5", 19, t["fg"])[0])
+        b.append(text(desc, 44, y + 32, "sans", 16, t["muted"])[0])
+        w = width(name, "sans5", 15.5) + 34
         b.append(f'<rect x="{W-2-w:.1f}" y="{y-11}" width="{w:.1f}" height="32" rx="16" fill="none" stroke="{col}" stroke-width="1.4"/>')
-        b.append(text(name, W - 2 - w / 2, y + 10, "sans5", 14, col, "middle")[0])
+        b.append(text(name, W - 2 - w / 2, y + 10.5, "sans5", 15.5, col, "middle")[0])
     return svg(W, H, "".join(b))
 
 
@@ -187,17 +187,17 @@ def card(t, slug, name, tags, acc, kind):
     b.append(f'<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="10" fill="{t["card"]}" stroke="{t["border"]}"/>')
     b.append(f'<g clip-path="url(#th)"><rect x="0" y="0" width="112" height="{H}" fill="{t["subtle"]}"/>{art(kind, t, col, 112, H, zlib.crc32(slug.encode()))}</g>')
     b.append(f'<path d="M111 1V{H-1}" stroke="{col}" stroke-width="2"/>')
-    b.append(text(title, 132, 44, "sans6", 18, t["fg"])[0])
-    b.append(text(tags, 132, 70, "sans", 13, t["muted"])[0])
+    b.append(text(title, 132, 44, "sans6", 20, t["fg"])[0])
+    b.append(text(tags, 132, 72, "sans", 15, t["muted"])[0])
     b.append(icon("arrow", W - 36, H - 34, t["muted"], 0.8))
     return svg(W, H, "".join(b))
 
 
 # ---------------- link buttons ----------------
 def link_button(t, label, ic):
-    w = int(width(label, "sans5", 13) + 52)
+    w = int(width(label, "sans5", 14.5) + 54)
     b = [f'<rect x=".5" y=".5" width="{w-1}" height="31" rx="16" fill="{t["card"]}" stroke="{t["border"]}"/>',
-         icon(ic, 12, 7, t["muted"], 0.75), text(label, 36, 21, "sans5", 13, t["fg"])[0]]
+         icon(ic, 12, 7, t["muted"], 0.75), text(label, 38, 21.5, "sans5", 14.5, t["fg"])[0]]
     return svg(w, 32, "".join(b))
 
 
@@ -221,21 +221,21 @@ def heatmap(t, weeks):
         x = x0 + i * (cell + gap)
         month = wk[0][0][5:7]
         if month != last_month and i < len(weeks) - 2:
-            b.append(text("JanFebMarAprMayJunJulAugSepOctNovDec"[(int(month) - 1) * 3:int(month) * 3], x, 16, "sans", 11, t["muted"])[0])
+            b.append(text("JanFebMarAprMayJunJulAugSepOctNovDec"[(int(month) - 1) * 3:int(month) * 3], x, 16, "sans", 12.5, t["muted"])[0])
             last_month = month
         for date, _ in wk:
             d = (dt.date.fromisoformat(date).weekday() + 1) % 7  # row: Sunday = 0
             b.append(f'<rect x="{x}" y="{y0 + d * (cell + gap)}" width="{cell}" height="{cell}" rx="2" fill="{t["heat"][lv[k]]}"/>')
             k += 1
     for d, lab in [(1, "Mon"), (3, "Wed"), (5, "Fri")]:
-        b.append(text(lab, 0, y0 + d * (cell + gap) + 9, "sans", 10.5, t["muted"])[0])
-    lx = W - 4 - 5 * (cell + gap) - width("More", "sans", 11)
-    b.append(text("Less", lx - 6, H - 6, "sans", 11, t["muted"], "end")[0])
+        b.append(text(lab, 0, y0 + d * (cell + gap) + 9, "sans", 12, t["muted"])[0])
+    lx = W - 4 - 5 * (cell + gap) - width("More", "sans", 12.5)
+    b.append(text("Less", lx - 6, H - 6, "sans", 12.5, t["muted"], "end")[0])
     for i in range(5):
         b.append(f'<rect x="{lx + i * (cell + gap)}" y="{H - 16}" width="{cell}" height="{cell}" rx="2" fill="{t["heat"][i]}"/>')
-    b.append(text("More", lx + 5 * (cell + gap) + 2, H - 6, "sans", 11, t["muted"])[0])
+    b.append(text("More", lx + 5 * (cell + gap) + 2, H - 6, "sans", 12.5, t["muted"])[0])
     total = sum(c for w in weeks for _, c in w)
-    b.append(text(f"{total} contributions in the last year", 0, H - 6, "sans", 11, t["muted"])[0])
+    b.append(text(f"{total} contributions in the last year", 0, H - 6, "sans", 12.5, t["muted"])[0])
     return svg(W, H, "".join(b))
 
 
