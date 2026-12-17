@@ -9,8 +9,10 @@ Variables:
   LABEL, MOTTO, CHIPS - hero text (motto as on egigj-dev.github.io)
   FACTS     - (icon, line 1, line 2) for the facts strip
   PROJECTS  - (slug, name, problem, one-line problem description, card tags, accent, art)
+              art: "lines" / "network" / "waves", or "photo" = assets/art/<slug>.jpg (112:104 crop)
   LINKS     - (slug, label, icon) for the link buttons
 """
+import base64
 import math
 import zlib
 import random
@@ -29,7 +31,7 @@ PROJECTS = [
     ("boabot", "BoABot", "Language & Knowledge", "Answering banking regulations in Albanian, with routing and handoff.",
      "RAG · Agentic", "green", "lines"),
     ("credit-risk", "Credit Risk", "Risk & Prediction", "Explainable credit-risk and early-warning scoring.",
-     "ML · Explainability", "orange", "contours"),
+     "ML · Explainability", "orange", "photo"),
     ("jagent", "jagent", "Information & Matching", "Turning job listings into a ranked, explained shortlist.",
      "Ranking · LLM", "blue", "network"),
     ("greentrack", "GreenTrack", "Energy & Forecasting", "Forecasting electricity consumption on AWS.",
@@ -147,12 +149,6 @@ def art(kind, t, col, w, h, seed):
             for j in range(rnd.randint(2, 4)):
                 x = 14 + j * 30 + rnd.randint(0, 6)
                 o.append(f'<rect x="{x}" y="{y}" width="{rnd.randint(10, 26)}" height="4" rx="2" fill="{col}" opacity="{0.25 + 0.6 * rnd.random():.2f}"/>')
-    elif kind == "contours":  # flowing contour lines: risk surfaces
-        for i in range(14):
-            d = f"M-10 {10 + i * 8}"
-            for k in range(1, 7):
-                d += f" Q{k * 24 - 12} {10 + i * 8 + rnd.randint(-14, 14)} {k * 24} {10 + i * 8 + rnd.randint(-6, 6)}"
-            o.append(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="1" opacity="{0.3 + 0.04 * i:.2f}"/>')
     elif kind == "network":  # nodes + edges: matching
         pts = [(rnd.uniform(10, w - 10), rnd.uniform(10, h - 10)) for _ in range(18)]
         for i, (x1, y1) in enumerate(pts):
@@ -173,7 +169,12 @@ def card(t, slug, name, tags, acc, kind):
     title = CARD_TITLES.get(slug, name)
     b.append(f'<defs><clipPath id="th"><rect x="1" y="1" width="110" height="{H-2}" rx="10"/></clipPath></defs>')
     b.append(f'<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="10" fill="{t["card"]}" stroke="{t["border"]}"/>')
-    b.append(f'<g clip-path="url(#th)"><rect x="0" y="0" width="112" height="{H}" fill="{t["subtle"]}"/>{art(kind, t, col, 112, H, zlib.crc32(slug.encode()))}</g>')
+    if kind == "photo":  # inline raster from assets/art/<slug>.jpg (GitHub blocks external images inside SVGs)
+        data = base64.b64encode((OUT / "art" / f"{slug}.jpg").read_bytes()).decode()
+        thumb = f'<image href="data:image/jpeg;base64,{data}" x="0" y="0" width="112" height="{H}" preserveAspectRatio="xMidYMid slice"/>'
+    else:
+        thumb = f'<rect x="0" y="0" width="112" height="{H}" fill="{t["subtle"]}"/>{art(kind, t, col, 112, H, zlib.crc32(slug.encode()))}'
+    b.append(f'<g clip-path="url(#th)">{thumb}</g>')
     b.append(f'<path d="M111 1V{H-1}" stroke="{col}" stroke-width="2"/>')
     b.append(text(title, 132, 44, "sans6", 20, t["fg"])[0])
     b.append(text(tags, 132, 72, "sans", 15, t["muted"])[0])

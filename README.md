@@ -11,7 +11,7 @@
 #### Selected Work
 
 <a href="https://github.com/egigj-dev/albanian-banking-assistant"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-boabot-dark.svg?v=12"><img src="assets/card-boabot-light.svg?v=12" width="49%" alt="BoABot: RAG, agentic"></picture></a>
-<a href="https://github.com/egigj-dev/credit-risk-platform"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-credit-risk-dark.svg?v=12"><img src="assets/card-credit-risk-light.svg?v=12" width="49%" alt="Credit Risk Platform: ML, explainability"></picture></a>
+<a href="https://github.com/egigj-dev/credit-risk-platform"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-credit-risk-dark.svg?v=13"><img src="assets/card-credit-risk-light.svg?v=13" width="49%" alt="Credit Risk Platform: ML, explainability"></picture></a>
 <a href="https://github.com/egigj-dev/jagent"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-jagent-dark.svg?v=12"><img src="assets/card-jagent-light.svg?v=12" width="49%" alt="jagent: ranking, LLM"></picture></a>
 <a href="https://github.com/remida-egi-klea-s-greentrack/greentrack-gyals"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-greentrack-dark.svg?v=12"><img src="assets/card-greentrack-light.svg?v=12" width="49%" alt="GreenTrack: AWS, forecasting"></picture></a>
 
