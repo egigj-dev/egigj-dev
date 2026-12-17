@@ -1,40 +1,26 @@
-<a href="https://egigj-dev.github.io">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/whoami-dark.svg?v=3">
-    <img src="assets/whoami-light.svg?v=3" width="100%" alt="egi@tirana:~$ whoami — Egi, AI/ML engineer. Data, model, cloud.">
-  </picture>
-</a>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:1a7f37,50:0969da,100:8250df&height=200&section=header&text=Egi&fontSize=64&fontColor=ffffff&fontAlignY=36&desc=AI%2FML%20Engineer%20%C2%B7%20NLP%20%C2%B7%20RAG%20%C2%B7%20Tirana&descSize=18&descAlignY=58&animation=fadeIn" width="100%" alt="Egi, AI/ML Engineer">
 
-```python
-egi = Engineer(
-    role="AI/ML engineer",
-    based_in="Tirana, Albania",
-    focus=["nlp", "rag", "credit-risk ml"],
-    data=["python", "postgresql", "pgvector", "power-bi"],
-    ml=["catboost", "xgboost", "shap", "yolo", "rf-detr"],
-    cloud=["aws", "docker"],
-)
-```
+<p align="center"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=1200&color=2DA44E&center=true&vCenter=true&width=640&lines=Building+RAG+assistants+for+Albanian+banking;Credit-risk+models+you+can+explain;Taking+ML+from+notebook+to+AWS" alt="Building RAG assistants for Albanian banking. Credit-risk models you can explain. Taking ML from notebook to AWS."></p>
 
-#### Projects
+### 🧠 About me
+- 🏦 Building **NLP and retrieval systems** for banking, in Albanian
+- 📊 **Credit-risk ML** with explainability (SHAP) and drift monitoring
+- ☁️ Taking models from notebooks to **AWS**
+- 🌍 Based in **Tirana, Albania** · speaks sq · en · it
 
-- **[BoABot](https://github.com/egigj-dev/albanian-banking-assistant)**: Albanian-language banking assistant that answers only from retrieved, sentence-checked evidence.
-- **[Credit Risk Platform](https://github.com/egigj-dev/credit-risk-platform)**: default and NPL early-warning scoring with SHAP explanations and drift monitoring.
-- **[jagent](https://github.com/egigj-dev/jagent)**: collects job postings, ranks them against a profile and explains a shortlist.
-- **[TiranaTips](https://github.com/egigj-dev/TiranaTips)**: multilingual city guide built on retrieval-augmented generation.
-- **[GreenTrack](https://github.com/remida-egi-klea-s-greentrack/greentrack-gyals)**: electricity consumption forecasting on AWS (team project; I built the ML & GenAI part).
+### 🛠️ Tech stack
+<p><img src="https://skillicons.dev/icons?i=python,postgres,aws,docker,git,linux&perline=8" alt="Python, PostgreSQL, AWS, Docker, Git, Linux"></p>
 
-#### Activity
+### 🚀 Projects
+| Project | What it does |
+|---|---|
+| [**BoABot**](https://github.com/egigj-dev/albanian-banking-assistant) | Albanian banking assistant grounded in retrieved evidence |
+| [**Credit Risk Platform**](https://github.com/egigj-dev/credit-risk-platform) | Default & NPL early-warning scoring with SHAP |
+| [**jagent**](https://github.com/egigj-dev/jagent) | Ranks job postings against a profile |
+| [**TiranaTips**](https://github.com/egigj-dev/TiranaTips) | Multilingual RAG city guide |
+| [**GreenTrack**](https://github.com/remida-egi-klea-s-greentrack/greentrack-gyals) | Electricity forecasting on AWS (team) |
 
-<!-- stats:start -->
-```text
-$ ./stats egigj-dev
-contributions   527 in the last 12 months, on 62 days
-activity        ▄▄▅▅▄▄▃▃▄▄▃▃▃▃▃▃▁▁▅▅██▃▃
-                J F M A M J J A S O N D
-busiest month   2026-11
-public repos    14
-```
-<!-- stats:end -->
+### 📈 Activity
+<p align="center"><img src="https://streak-stats.demolab.com?user=egigj-dev&theme=transparent&hide_border=true&ring=2DA44E&fire=2DA44E&currStreakLabel=2DA44E" alt="GitHub streak stats"></p>
 
-<sub>Refreshed daily by a GitHub Action · [website](https://egigj-dev.github.io) · [blog](https://github.com/egigj-dev/my-blog)</sub>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:1a7f37,50:0969da,100:8250df&height=110&section=footer" width="100%" alt="">
