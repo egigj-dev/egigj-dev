@@ -1,22 +1,21 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg?v=12"><img src="assets/hero-light.svg?v=12" width="100%" alt="Curious by design. Technical by nature. Agentic AI, ML, RAG, Cloud."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/bloom/hero-dark.svg"><img src="assets/bloom/hero-light.svg" width="100%" alt="Curious by design. Technical by nature. Agentic AI, ML, RAG, Cloud."></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/facts-dark.svg?v=12"><img src="assets/facts-light.svg?v=12" width="100%" alt="Computer Engineering, ITU Istanbul. Agentic AI and ML: NLP, RAG, risk. Speaks Albanian, English, Italian, Turkish."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/bloom/fact-education-dark.svg"><img src="assets/bloom/fact-education-light.svg" alt="Computer Engineering, ITU Istanbul."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/bloom/fact-focus-dark.svg"><img src="assets/bloom/fact-focus-light.svg" alt="Agentic AI and ML: NLP, RAG, risk."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/bloom/fact-languages-dark.svg"><img src="assets/bloom/fact-languages-light.svg" alt="Speaks Albanian, English, Italian, Turkish."></picture>
 
-<p align="center"><img src="https://skillicons.dev/icons?i=python,pytorch,tensorflow,postgres,aws,docker,git,ubuntu&perline=8" alt="Python, PyTorch, TensorFlow, PostgreSQL, AWS, Docker, Git, Ubuntu"></p>
-
-#### Problems → Systems
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/problems-dark.svg?v=12"><img src="assets/problems-light.svg?v=12" width="100%" alt="Language and knowledge: answering banking regulations in Albanian, with routing and handoff (BoABot). Risk and prediction: explainable credit-risk and early-warning scoring (Credit Risk). Information and matching: turning job listings into a ranked, explained shortlist (jagent). Energy and forecasting: forecasting electricity consumption on AWS (GreenTrack)."></picture>
-
-#### Selected Work
-
-<a href="https://github.com/egigj-dev/albanian-banking-assistant"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-boabot-dark.svg?v=12"><img src="assets/card-boabot-light.svg?v=12" width="49%" alt="BoABot: RAG, agentic"></picture></a>
-<a href="https://github.com/egigj-dev/credit-risk-platform"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-credit-risk-dark.svg?v=13"><img src="assets/card-credit-risk-light.svg?v=13" width="49%" alt="Credit Risk Platform: ML, explainability"></picture></a>
-<a href="https://github.com/egigj-dev/jagent"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-jagent-dark.svg?v=12"><img src="assets/card-jagent-light.svg?v=12" width="49%" alt="jagent: ranking, LLM"></picture></a>
-<a href="https://github.com/remida-egi-klea-s-greentrack/greentrack-gyals"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-greentrack-dark.svg?v=12"><img src="assets/card-greentrack-light.svg?v=12" width="49%" alt="GreenTrack: AWS, forecasting"></picture></a>
+<a href="https://github.com/egigj-dev/albanian-banking-assistant"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/bloom/card-boabot-dark.svg"><img src="assets/bloom/card-boabot-light.svg" alt="BoABot: answers banking regulations in Albanian, with routing and handoff. RAG, Agentic."></picture></a>
+<a href="https://github.com/egigj-dev/credit-risk-platform"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/bloom/card-credit-risk-dark.svg"><img src="assets/bloom/card-credit-risk-light.svg" alt="Credit Risk Platform: explainable credit-risk and early-warning scoring. ML, Explainability."></picture></a>
+<a href="https://github.com/egigj-dev/jagent"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/bloom/card-jagent-dark.svg"><img src="assets/bloom/card-jagent-light.svg" alt="jagent: turns job listings into a ranked, explained shortlist. Ranking, LLM."></picture></a>
+<a href="https://github.com/remida-egi-klea-s-greentrack/greentrack-gyals"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/bloom/card-greentrack-dark.svg"><img src="assets/bloom/card-greentrack-light.svg" alt="GreenTrack: forecasts electricity consumption on AWS. AWS, Forecasting."></picture></a>
 
 <p align="center">
-<a href="https://www.linkedin.com/in/egi-g-719a6b201/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-linkedin-dark.svg?v=12"><img src="assets/link-linkedin-light.svg?v=12" alt="LinkedIn"></picture></a>
-<a href="https://github.com/egigj-dev?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-github-dark.svg?v=12"><img src="assets/link-github-light.svg?v=12" alt="GitHub repositories"></picture></a>
-<a href="https://egigj-dev.github.io/my-blog/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-blog-dark.svg?v=12"><img src="assets/link-blog-light.svg?v=12" alt="Blog"></picture></a>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/bloom/tools-1-dark.svg"><img src="assets/bloom/tools-1-light.svg" alt="Python, PyTorch, TensorFlow, PostgreSQL"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/bloom/tools-2-dark.svg"><img src="assets/bloom/tools-2-light.svg" alt="AWS, Docker, Git, Ubuntu"></picture>
+</p>
+
+<p align="center">
+<a href="https://www.linkedin.com/in/egi-g-719a6b201/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/bloom/link-linkedin-dark.svg"><img src="assets/bloom/link-linkedin-light.svg" alt="LinkedIn"></picture></a>
+<a href="https://github.com/egigj-dev?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/bloom/link-repositories-dark.svg"><img src="assets/bloom/link-repositories-light.svg" alt="GitHub repositories"></picture></a>
+<a href="https://egigj-dev.github.io/my-blog/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/bloom/link-blog-dark.svg"><img src="assets/bloom/link-blog-light.svg" alt="Blog"></picture></a>
 </p>
